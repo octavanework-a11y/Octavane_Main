@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141616">
+  <meta name="description" content="Octavane is an independent digital studio building websites, web apps and interactive experiences. Explore our work and start a project.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Octavane Studio — Ideas in Motion">
+  <meta property="og:description" content="Explore the websites, web apps and interactive experiences built by Octavane Studio.">
+  <title>Octavane Studio — Ideas in Motion</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="opening.css">
+  <link rel="preload" href="assets/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="bookshelf.css">
+<link rel="stylesheet" href="statement.css">
+<link rel="stylesheet" href="playground/playground.css?v=scroll-fix">
+<style id="octavane-contact-styles">
+/* OCTAVANE Section 04 — namespaced, no global overrides on existing Sections 01–03. */
+.oct-contact {
+  --oct-bg: #151515;
+  --oct-paper: #f5f3ed;
+  --oct-accent: #ff761a;
+  --oct-line: rgba(24, 23, 21, .24);
+  --oct-font: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--oct-paper);background:var(--oct-bg);font-family:var(--oct-font);font-synthesis:none;isolation:isolate;
+  width:100%;overflow:clip;
+}
+.oct-contact *, .oct-contact *::before, .oct-contact *::after {box-sizing:border-box}
+.oct-contact a {color:inherit;text-decoration:none}
+.oct-contact button,.oct-contact input,.oct-contact textarea,.oct-contact select {font:inherit}
+.oct-contact button {cursor:pointer}
+.oct-contact button:disabled {cursor:not-allowed}
+.oct-contact :focus-visible{outline:2px solid var(--oct-accent);outline-offset:3px}
+.oct-contact .oct-finale{
+  min-height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 87% 17%,rgba(255,104,52,.07),transparent 28%),#151515;
+  padding:clamp(23px,3vw,48px) clamp(22px,4.3vw,84px) clamp(75px,7vw,110px);
+}
+.oct-contact .oct-topline{max-width:1660px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:11px;font-weight:700;letter-spacing:.11em}
+.oct-contact .oct-chapter{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.oct-contact .oct-chapter-dot{background:var(--oct-accent);width:7px;height:7px;display:inline-block;border-radius:50%}
+.oct-contact .oct-brand-mini span{font-weight:400;color:#aaa5a0;margin-left:12px}
+.oct-contact .oct-hero-grid{max-width:1660px;margin:0 auto;padding-top:clamp(38px,5vw,86px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(25px,4.7vw,95px);align-items:start}
+.oct-contact .oct-hero-copy{min-width:0;position:sticky;top:18vh;padding-top:clamp(130px,16vh,240px)}
+.oct-contact .oct-stage-heading{font-size:clamp(57px,6.5vw,133px);line-height:.94;letter-spacing:-.082em;font-weight:800;margin:0}
+.oct-contact .oct-wordline{display:block;white-space:nowrap;overflow:hidden;padding:0 .09em .065em 0;margin:0 0 -.035em}
+.oct-contact .oct-wordline > span{display:block;transition:transform 1050ms cubic-bezier(.16,1,.3,1),opacity 780ms ease;transform:translateY(110%);opacity:0}
+.oct-contact .oct-wordline:nth-child(2)>span{transition-delay:110ms}
+.oct-contact .oct-wordline:nth-child(3)>span{transition-delay:220ms}
+.oct-contact .oct-wordline:nth-child(4)>span{transition-delay:330ms}
+.oct-contact .oct-finale.oct-visible .oct-wordline > span{transform:translateY(0);opacity:1}
+.oct-contact .oct-wordline-last{color:var(--oct-accent)}
+.oct-contact .oct-dot{color:var(--oct-paper)}
+.oct-contact .oct-heading-underline{display:block;margin-top:16px;width:clamp(125px,22vw,310px);height:3px;background:var(--oct-accent);transform-origin:left;transform:scaleX(0);transition:transform 900ms cubic-bezier(.16,1,.3,1) 850ms}
+.oct-contact .oct-finale.oct-visible .oct-heading-underline{transform:scaleX(1)}
+.oct-contact .oct-hero-right{min-width:0;max-width:730px;width:100%;justify-self:end}
+.oct-contact .oct-orbit-zone{height:clamp(125px,13vw,195px);position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:24px;overflow:visible;cursor:crosshair;touch-action:pan-y}
+.oct-contact .oct-orbit-caption{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:9px;font-weight:600;letter-spacing:.16em;color:#68635f;writing-mode:vertical-rl;z-index:1}
+.oct-contact .oct-orbit-svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;color:#a9a29d;opacity:.82}
+.oct-contact .oct-orbit-svg g{transform-box:view-box;transform-origin:50% 50%;will-change:transform}
+.oct-contact .oct-orbit-outer{transform:translate(var(--oct-outer-x,0px),var(--oct-outer-y,0px)) rotate(var(--oct-outer-r,0deg));transition:transform 75ms linear}
+.oct-contact .oct-orbit-inner{transform:translate(var(--oct-inner-x,0px),var(--oct-inner-y,0px)) rotate(var(--oct-inner-r,0deg));transition:transform 75ms linear}
+.oct-contact .oct-orbit-svg :is(ellipse,circle):not(.oct-orbit-accent){stroke:currentColor;stroke-width:.95;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
+.oct-contact .oct-finale.oct-visible .oct-orbit-svg :is(ellipse,circle):not(.oct-orbit-accent){animation:oct-draw 1850ms cubic-bezier(.3,.6,.2,1) forwards;animation-delay:240ms}
+.oct-contact .oct-orbit-svg .oct-orbit-inner :is(ellipse,circle){animation-delay:400ms!important}
+.oct-contact .oct-orbit-accent{fill:var(--oct-accent);stroke:none;opacity:0;transition:opacity 700ms ease 1200ms}
+.oct-contact .oct-finale.oct-visible .oct-orbit-accent{opacity:1}
+@keyframes oct-draw{to{stroke-dashoffset:0}}
+/* The editorial sheet is part of the same dark section, never a second section/page. */
+.oct-contact .oct-editorial-form{color:#151515;background:var(--oct-paper);padding:clamp(21px,2.7vw,43px) clamp(20px,2.7vw,46px) clamp(23px,2.6vw,40px);width:100%;transform:translateY(32px);opacity:0;transition:transform 950ms cubic-bezier(.16,1,.3,1) 380ms,opacity 950ms ease 380ms}
+.oct-contact .oct-finale.oct-visible .oct-editorial-form{transform:translateY(0);opacity:1}
+.oct-contact .oct-form-row{display:grid;grid-template-columns:clamp(60px,5.5vw,102px) minmax(0,1fr);gap:clamp(10px,1.4vw,22px);border-bottom:1px solid var(--oct-line);padding:clamp(13px,1.2vw,20px) 0;transition:border-color .2s ease}
+.oct-contact .oct-form-row:focus-within{border-bottom-color:var(--oct-accent)}
+.oct-contact .oct-form-row.oct-has-error{border-bottom-color:#c44326}
+.oct-contact .oct-form-label{font-size:clamp(9px,.8vw,11px);line-height:1.55;font-weight:700;letter-spacing:.04em;color:#958f88;padding-top:3px}
+.oct-contact .oct-form-content{min-width:0;position:relative}
+.oct-contact .oct-to-row{padding-top:0;padding-bottom:20px}
+.oct-contact .oct-to-content{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.oct-contact .oct-recipient{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(21px,2.2vw,38px);line-height:1;letter-spacing:-.028em;overflow-wrap:anywhere;transition:color .2s}
+.oct-contact .oct-recipient[href]:hover{color:#d6532b}
+.oct-contact .oct-copy{background:transparent;border:0;color:#827b74;font-weight:800;font-size:9px;letter-spacing:.04em;white-space:nowrap;padding:6px 0;transition:color .2s}
+.oct-contact .oct-copy:hover:not(:disabled){color:var(--oct-accent)}
+.oct-contact .oct-copy:disabled{opacity:.5}
+.oct-contact .oct-copy span{font-size:13px;margin-left:3px}
+.oct-contact .oct-form-content input,.oct-contact .oct-form-content select,.oct-contact .oct-form-content textarea{border:0;border-radius:0;background:transparent;outline:none;box-shadow:none;width:100%;padding:0;margin:0;color:#151515;font-size:clamp(15px,1.2vw,20px);line-height:1.4;letter-spacing:-.045em;font-weight:500}
+.oct-contact .oct-form-content input::placeholder,.oct-contact .oct-form-content textarea::placeholder{color:#aba69e;opacity:1}
+.oct-contact .oct-form-content select{appearance:none;cursor:pointer;padding-right:23px;color:#aaa49d}
+.oct-contact .oct-form-content select:valid{color:#151515}
+.oct-contact .oct-form-content select option{color:#151515;background:var(--oct-paper)}
+.oct-contact .oct-form-content textarea{resize:vertical;min-height:70px;max-height:320px}
+.oct-contact .oct-select-caret{pointer-events:none;position:absolute;right:2px;top:-2px;font-size:19px;line-height:1;transition:transform .2s}
+.oct-contact .oct-form-row:focus-within .oct-select-caret{transform:translateY(3px)}
+.oct-contact .oct-field-error{font-size:10px;line-height:1.5;color:#bb4127;display:block;margin-top:6px}
+.oct-contact .oct-field-error:empty{display:none}
+.oct-contact .oct-submit-row{margin-top:32px;border-top:1px solid #151515;padding-top:13px;display:flex;justify-content:flex-end}
+.oct-contact .oct-submit{padding:4px 0;border:0;background:transparent;font-size:clamp(18px,1.8vw,28px);font-weight:800;letter-spacing:-.075em;line-height:1.15;display:flex;align-items:center;justify-content:flex-end;gap:18px;text-align:right;color:#151515;transition:color .2s}
+.oct-contact .oct-submit:hover{color:#eb5c28}
+.oct-contact .oct-submit:disabled{opacity:.6}
+.oct-contact .oct-submit-arrow{font-weight:500;letter-spacing:0;transition:transform .25s}
+.oct-contact .oct-submit:hover .oct-submit-arrow{transform:translate(5px,-5px)}
+.oct-contact .oct-form-status{margin:0;font-size:11px;line-height:1.55}
+.oct-contact .oct-form-status:not(:empty){border-left:2px solid var(--oct-accent);background:#ebe3da;margin-top:14px;padding:11px 12px}
+.oct-contact .oct-privacy-note{color:#918c84;font-size:10px;line-height:1.55;margin:14px 0 0}
+.oct-contact .oct-privacy-placeholder{color:#a94428}
+/* Footer belongs directly after the unified Section 04. */
+.oct-contact .oct-epilogue{padding:clamp(26px,3vw,46px) clamp(22px,4.3vw,84px) 24px;background:#151515;border-top:1px solid rgba(245,243,237,.16)}
+.oct-contact .oct-footer-top,.oct-contact .oct-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:10px;letter-spacing:.09em;font-weight:600}
+.oct-contact .oct-footer-top{color:#b8b3ad;padding-bottom:clamp(26px,3.9vw,66px)}
+.oct-contact .oct-back-top{transition:color .2s}
+.oct-contact .oct-back-top:hover{color:var(--oct-accent)}
+.oct-contact .oct-footer-logo{font-size:clamp(78px,17vw,336px);font-weight:800;letter-spacing:-.11em;line-height:.94;white-space:nowrap;margin:0 0 clamp(36px,4vw,65px);position:relative;left:-.055em}
+.oct-contact .oct-footer-logo span{color:var(--oct-accent)}
+.oct-contact .oct-footer-bottom{padding-top:16px;border-top:1px solid #514b46;color:#99938c}
+@media (min-width:1550px){.oct-contact .oct-hero-copy{padding-top:185px}}
+@media (max-width:1230px){
+ .oct-contact .oct-hero-grid{gap:32px;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}
+ .oct-contact .oct-stage-heading{font-size:clamp(52px,6.45vw,78px)}
+ .oct-contact .oct-hero-copy{padding-top:135px}
+ .oct-contact .oct-to-content{align-items:flex-start}
+ .oct-contact .oct-recipient{font-size:clamp(19px,2.15vw,27px)}
+}
+@media (max-width:860px){
+ .oct-contact .oct-finale{padding-bottom:68px}
+ .oct-contact .oct-hero-grid{grid-template-columns:1fr;gap:40px;padding-top:68px}
+ .oct-contact .oct-hero-copy{position:static;padding-top:0}
+ .oct-contact .oct-stage-heading{font-size:clamp(57px,10.15vw,100px)}
+ .oct-contact .oct-heading-underline{margin-top:8px}
+ .oct-contact .oct-hero-right{max-width:680px;justify-self:end}
+ .oct-contact .oct-orbit-zone{height:clamp(125px,22vw,190px);margin-bottom:22px}
+ .oct-contact .oct-recipient{font-size:clamp(21px,3.7vw,34px)}
+ .oct-contact .oct-form-content input,.oct-contact .oct-form-content textarea,.oct-contact .oct-form-content select{font-size:17px}
+}
+@media (max-width:520px){
+ .oct-contact .oct-finale{padding:24px 20px 58px}
+ .oct-contact .oct-topline{font-size:9px}
+ .oct-contact .oct-brand-mini span{display:none}
+ .oct-contact .oct-hero-grid{padding-top:62px;gap:26px}
+ .oct-contact .oct-stage-heading{font-size:clamp(40px,10.1vw,59px);letter-spacing:-.082em}
+ .oct-contact .oct-heading-underline{width:130px;height:2px}
+ .oct-contact .oct-orbit-zone{height:143px;margin-bottom:17px}
+ .oct-contact .oct-orbit-caption{font-size:8px}
+ .oct-contact .oct-editorial-form{padding:25px 18px 24px}
+ .oct-contact .oct-form-row{grid-template-columns:49px minmax(0,1fr);gap:9px;padding:14px 0}
+ .oct-contact .oct-to-row{padding-top:0}
+ .oct-contact .oct-recipient{font-size:clamp(20px,5.5vw,25px)}
+ .oct-contact .oct-to-content{gap:4px}
+ .oct-contact .oct-form-label{font-size:9px}
+ .oct-contact .oct-form-content input,.oct-contact .oct-form-content textarea,.oct-contact .oct-form-content select{font-size:16px;letter-spacing:-.03em}
+ .oct-contact .oct-form-content textarea{min-height:80px}
+ .oct-contact .oct-submit{font-size:clamp(18px,5.3vw,23px)}
+ .oct-contact .oct-epilogue{padding:27px 20px 21px}
+ .oct-contact .oct-footer-top,.oct-contact .oct-footer-bottom{font-size:9px}
+ .oct-contact .oct-footer-logo{font-size:18.2vw;margin-bottom:40px}
+ .oct-contact .oct-footer-bottom{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+ html:not(.motion-opt-in) .oct-contact *, html:not(.motion-opt-in) .oct-contact *::before, html:not(.motion-opt-in) .oct-contact *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ html:not(.motion-opt-in) .oct-contact .oct-wordline>span{transform:none!important;opacity:1!important}
+ html:not(.motion-opt-in) .oct-contact .oct-editorial-form{transform:none!important;opacity:1!important}
+ html:not(.motion-opt-in) .oct-contact .oct-heading-underline{transform:scaleX(1)!important}
+ html:not(.motion-opt-in) .oct-contact .oct-orbit-svg :is(ellipse,circle):not(.oct-orbit-accent){stroke-dashoffset:0!important}
+ html:not(.motion-opt-in) .oct-contact .oct-orbit-accent{opacity:1!important}
+}
+/* Contact: same responsive layout and orbit, with a dark editorial enquiry card. */
+.oct-contact { --oct-bg:#111213; --oct-paper:#f5f1e9; --oct-accent:#ff4d00; --oct-line:rgba(245,241,233,.22); }
+.oct-contact .oct-topline,.oct-contact .oct-orbit-caption,.oct-contact .oct-footer-top,.oct-contact .oct-footer-bottom{display:none}
+.oct-contact .oct-finale{background:radial-gradient(ellipse at 85% 18%,#ff4d0012,transparent 32%),#111213}
+.oct-contact .oct-hero-grid{padding-top:clamp(20px,3vw,55px)}
+.oct-contact .oct-editorial-form{color:#f5f1e9;background:linear-gradient(145deg,#252320,#181a19 64%);border:1px solid #ff4d005c;box-shadow:0 30px 80px #0008, inset 0 1px #ffffff12;clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px)}
+.oct-contact .oct-form-row{grid-template-columns:minmax(0,1fr);gap:0;padding:18px 0}
+.oct-contact .oct-form-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.oct-contact .oct-to-row{padding-top:2px;padding-bottom:22px}
+.oct-contact .oct-recipient{font-family:Manrope,Arial,sans-serif;font-size:clamp(19px,1.7vw,26px);font-style:normal;font-weight:800;letter-spacing:-.04em;color:#f5f1e9;line-height:1.25}
+.oct-contact .oct-copy:disabled{display:none}
+.oct-contact .oct-copy{color:#f5f1e9;font-size:13px}
+.oct-contact .oct-form-content input,.oct-contact .oct-form-content select,.oct-contact .oct-form-content textarea{color:#f5f1e9;font-size:clamp(17px,1.35vw,21px);line-height:1.5;letter-spacing:-.025em}
+.oct-contact .oct-form-content input::placeholder,.oct-contact .oct-form-content textarea::placeholder{color:#b9b5ae}
+.oct-contact .oct-form-content select{color:#b9b5ae}
+.oct-contact .oct-form-content select:valid{color:#f5f1e9}
+.oct-contact .oct-form-content select option{color:#f5f1e9;background:#20211f}
+.oct-contact .oct-select-caret{color:#ff761a}
+.oct-contact .oct-submit-row{border-top:1px solid #f5f1e95c}
+.oct-contact .oct-submit{color:#f5f1e9;letter-spacing:-.045em}
+.oct-contact .oct-submit:disabled{color:#aaa6a0;opacity:.85}
+.oct-contact .oct-form-status:not(:empty){background:#30251f;color:#f5f1e9}
+.oct-contact .oct-privacy-note{font-size:14px;color:#b9b5ae}
+.oct-contact .oct-epilogue{background:#111213;padding-top:clamp(42px,6vw,100px)}
+.oct-contact .oct-footer-logo{margin-bottom:clamp(20px,3vw,48px)}
+@media(max-width:860px){.oct-contact .oct-hero-grid{padding-top:34px}}
+@media(max-width:520px){.oct-contact .oct-hero-grid{padding-top:20px}.oct-contact .oct-form-row{grid-template-columns:minmax(0,1fr);gap:0;padding:16px 0}.oct-contact .oct-editorial-form{padding:25px 22px}.oct-contact .oct-form-content input,.oct-contact .oct-form-content textarea,.oct-contact .oct-form-content select{font-size:16px}.oct-contact .oct-recipient{font-size:19px}}
+
+</style>
+<link rel="stylesheet" href="refinements.css?v=scroll-fix">
+<link rel="stylesheet" href="typography.css?v=editorial-v2b">
+<noscript><style>
+#octV5{display:none}#big-statement>.sr-only{position:static!important;width:auto!important;height:auto!important;clip:auto!important;white-space:normal!important;font-size:clamp(38px,6vw,90px);line-height:1.1;padding:70px var(--gutter);font-weight:800}
+.oct-contact .oct-wordline>span,.oct-contact .oct-editorial-form{opacity:1;transform:none}.oct-contact .oct-orbit-zone{display:none}.oct-contact .oct-heading-underline{transform:none}
+.oct-editorial-form .oct-form-row:not(.oct-to-row),.oct-editorial-form .oct-copy,.oct-editorial-form .oct-submit-row,.oct-editorial-form .oct-privacy-note{display:none}
+.services-fallback{padding:80px var(--gutter);background:#141616}.services-fallback h2{font-size:clamp(40px,6vw,90px)}.services-fallback p{font-size:22px;max-width:680px;margin:24px 0}
+</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to projects</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Octavane home"><svg viewBox="0 0 80 80" aria-hidden="true"><path fill="currentColor" d="M38 3H28Q25 3 22 6L5 23Q2 26 2 30V50Q2 54 5 57L22 74Q25 77 28 77H38V63L19 45Q15 40 19 35L38 17Z"/><path fill="#ff761a" d="M42 3H52Q55 3 58 6L75 23Q78 26 78 30V50Q78 54 75 57L58 74Q55 77 52 77H42V63L61 45Q65 40 61 35L42 17Z"/></svg><span>octavane</span></a>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+    <a class="button button--orange header-cta" href="#contact">Start a Project <span aria-hidden="true">↗</span></a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu" hidden><span></span><span></span></button>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden><a href="#work">Work <span aria-hidden="true">↗</span></a><a href="#services">Services <span aria-hidden="true">↗</span></a><a href="#contact">Contact <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="home" tabindex="-1">
+    <section class="journey" aria-label="Octavane and selected projects">
+      <div class="scene">
+        <div class="hero-copy">
+          <h1><span><b>Built</b><span class="ty-inline ty-medium"> to work.</span></span><span><b>Designed</b><span class="ty-inline ty-normal"> to</span></span><span class="hero-mixed" aria-label="stand out."><em class="oct-italic" aria-hidden="true">stand</em><b aria-hidden="true"> out.</b></span></h1>
+          <div class="hero-actions"><a class="button button--orange" href="#contact">Start a Project <span aria-hidden="true">↗</span></a><a class="button button--outline" href="#work">View Our Work <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <div class="orange-field" aria-hidden="true"><svg class="hero-orbit" aria-hidden="true" focusable="false" viewBox="0 0 1000 800" fill="none"><defs><linearGradient id="orbit-band" x1="100" y1="600" x2="850" y2="180" gradientUnits="userSpaceOnUse"><stop stop-color="#6f280c"/><stop offset=".32" stop-color="#ff761a"/><stop offset=".65" stop-color="#ffb46e"/><stop offset="1" stop-color="#ff590a"/></linearGradient><radialGradient id="orbit-core"><stop offset="0" stop-color="#020303"/><stop offset=".68" stop-color="#030505"/><stop offset=".84" stop-color="#0d0b09"/><stop offset=".94" stop-color="#9b390f" stop-opacity=".25"/><stop offset="1" stop-color="#ff761a" stop-opacity="0"/></radialGradient></defs><g class="orbit-depth" transform="rotate(-24 575 410)"><ellipse cx="575" cy="410" rx="290" ry="192" fill="url(#orbit-core)"/><ellipse class="orbit-horizon" cx="575" cy="410" rx="222" ry="136" fill="#020404" stroke="#ff761a" stroke-opacity=".16" stroke-width="1.3"/><ellipse cx="575" cy="410" rx="238" ry="149" stroke="#ffb16e" stroke-opacity=".09"/></g><g class="orbit-trails"><path d="M 18 588 C -88 390 290 395 385 190 C 490 -40 830 15 890 212 C 954 420 1120 561 810 642 C 540 714 230 864 18 588 Z"/><path d="M 110 575 C -10 440 242 450 330 235 C 445 40 742 75 812 225 C 886 396 1025 501 785 562 C 548 620 291 748 110 575 Z"/><path d="M -22 555 C 70 280 400 5 687 73 C 1112 172 1050 615 711 716 C 357 830 75 746 -22 555 Z"/><path d="M 65 635 C 220 783 583 694 874 560 C 1085 461 969 132 746 94"/></g><path class="orbit-halo" d="M 65 590 C -80 460 225 430 350 210 C 470 -20 780 35 850 205 C 915 365 1110 535 805 600 C 585 645 270 830 65 590 Z" stroke="#ff761a" stroke-width="56" opacity=".12"/><path d="M 65 590 C -80 460 225 430 350 210 C 470 -20 780 35 850 205 C 915 365 1110 535 805 600 C 585 645 270 830 65 590 Z" stroke="url(#orbit-band)" stroke-width="24"/><path id="hero-ring-track" class="orbit-flow" pathLength="1200" d="M 65 590 C -80 460 225 430 350 210 C 470 -20 780 35 850 205 C 915 365 1110 535 805 600 C 585 645 270 830 65 590 Z" stroke="#ffe0bb" stroke-width="3" stroke-linecap="round"/><path d="M 20 550 C 40 300 430 40 680 80 C 1030 140 1050 535 770 665 C 420 825 110 680 20 550 Z" stroke="#ffb46e" stroke-opacity=".18" stroke-width="1"/><g class="orbit-particles"><circle r="1.5" fill="#fff1db"><animateMotion dur="12s" begin="-0.0s" repeatCount="indefinite" rotate="auto"><mpath href="#hero-ring-track"/></animateMotion></circle><circle r="2.1" fill="#ffc08a"><animateMotion dur="15s" begin="-2.1s" repeatCount="indefinite" rotate="auto"><mpath href="#hero-ring-track"/></animateMotion></circle><circle r="2.7" fill="#ff9d50"><animateMotion dur="18s" begin="-4.2s" repeatCount="indefinite" rotate="auto"><mpath href="#hero-ring-track"/></animateMotion></circle><circle r="1.5" fill="#fff1db"><animateMotion dur="12s" begin="-6.300000000000001s" repeatCount="indefinite" rotate="auto"><mpath href="#hero-ring-track"/></animateMotion></circle><circle r="2.1" fill="#ffc08a"><animateMotion dur="15s" begin="-8.4s" repeatCount="indefinite" rotate="auto"><mpath href="#hero-ring-track"/></animateMotion></circle><circle r="2.7" fill="#ff9d50"><animateMotion dur="18s" begin="-10.5s" repeatCount="indefinite" rotate="auto"><mpath href="#hero-ring-track"/></animateMotion></circle><circle r="1.5" fill="#fff1db"><animateMotion dur="12s" begin="-12.600000000000001s" repeatCount="indefinite" rotate="auto"><mpath href="#hero-ring-track"/></animateMotion></circle></g></svg></div>
+        <div class="sheets" aria-label="Featured website previews"><div class="sheet sheet--one"><a class="paper" href="https://luxeinteriorsdesign.netlify.app/" target="_blank" rel="noopener noreferrer" data-open-project="luxe" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Read about Luxe Interiors"><div class="paper-surface"><div class="paper-front"><div class="browser-bar"><i></i><i></i><i></i><span>luxeinteriorsdesign.netlify.app</span><b>↗</b></div><img src="assets/luxe.png" alt="Luxe Interiors website homepage" width="1707" height="960" fetchpriority="high"></div><div class="paper-back" aria-hidden="true"><span>Ideas.</span><span>Made real.</span><b>↗</b></div></div></a></div>
+<div class="sheet sheet--two"><a class="paper" href="https://linkway.co.in/" target="_blank" rel="noopener noreferrer" data-open-project="linkway" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Read about Linkway Broadband"><div class="paper-surface"><div class="paper-front"><div class="browser-bar"><i></i><i></i><i></i><span>linkway.co.in</span><b>↗</b></div><img src="assets/linkway.png" alt="Linkway Broadband website homepage" width="1707" height="960" fetchpriority="high"></div><div class="paper-back" aria-hidden="true"><span>Built to</span><span>stand out.</span><b>↗</b></div></div></a></div>
+<div class="sheet sheet--three"><a class="paper" href="https://katorikitchen.netlify.app/" target="_blank" rel="noopener noreferrer" data-open-project="katori" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Read about Katori Kitchen"><div class="paper-surface"><div class="paper-front"><div class="browser-bar"><i></i><i></i><i></i><span>katorikitchen.netlify.app</span><b>↗</b></div><img src="assets/katori.png" alt="Katori Kitchen website homepage" width="1707" height="960" loading="eager"></div><div class="paper-back" aria-hidden="true"><span>Ideas.</span><span>Made real.</span><b>↗</b></div></div></a></div>
+<div class="sheet sheet--four"><a class="paper" href="https://v-yu-industriespvt.netlify.app/" target="_blank" rel="noopener noreferrer" data-open-project="vyu" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Read about V’YU Industries"><div class="paper-surface"><div class="paper-front"><div class="browser-bar"><i></i><i></i><i></i><span>v-yu-industriespvt.netlify.app</span><b>↗</b></div><img src="assets/vyu.png" alt="V’YU Industries website homepage" width="1707" height="960" loading="eager"></div><div class="paper-back" aria-hidden="true"><span>Built to</span><span>stand out.</span><b>↗</b></div></div></a></div></div>
+        <div class="handoff" aria-hidden="true"><span>Less talk.</span><strong>See our<br>projects.</strong><span class="handoff-arrow">↘</span></div>
+      </div>
+    </section>
+<!-- PORTFOLIO START -->
+<section class="portfolio bookshelf" id="work" tabindex="-1" aria-labelledby="work-title">
+  <div class="portfolio-pin">
+    <div class="portfolio-heading"><h2 id="work-title"><b class="ty-medium">The </b>work<span>.</span></h2></div>
+    <div class="bookshelf-gallery" tabindex="0" role="region" aria-label="Project bookshelf. Scroll, drag, or use left and right arrow keys to browse. Click a cover for project details.">
+      <div class="bookshelf-glow" aria-hidden="true"></div>
+      <button class="bookshelf-hover-label" type="button" tabindex="-1">Click me to open <span aria-hidden="true">↗</span></button>
+      <div class="bookshelf-stage"><a class="shelf-book" href="https://linkway.co.in/" target="_blank" rel="noopener noreferrer" data-project="linkway" data-open-project="linkway" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Explore Linkway Broadband" style="--book-color:#203c58">
+  <span class="book-face book-spine" aria-hidden="true"><span class="book-spine-index">01</span><span class="book-spine-title">Linkway Broadband</span><span class="book-spine-mark">↗</span></span>
+  <span class="book-face book-cover"><span class="book-cover-head" aria-hidden="true"><span>octavane</span><span>↗</span></span><span class="book-preview-frame"><img class="book-preview" src="assets/linkway.png" alt="Linkway Broadband published website preview" width="1707" height="960" loading="lazy" draggable="false"></span><span class="book-cover-info"><span class="book-cover-title">Linkway Broadband</span><span class="book-cover-category">Broadband · Business website</span></span></span>
+  <span class="book-face book-edge-back" aria-hidden="true"></span><span class="book-face book-edge-side" aria-hidden="true"></span><span class="book-face book-edge-top" aria-hidden="true"></span><span class="book-face book-edge-bottom" aria-hidden="true"></span>
+</a>
+<a class="shelf-book" href="https://prathameshbroadband.in/" target="_blank" rel="noopener noreferrer" data-project="prathamesh" data-open-project="prathamesh" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Explore Prathamesh Broadband" style="--book-color:#345160">
+  <span class="book-face book-spine" aria-hidden="true"><span class="book-spine-index">02</span><span class="book-spine-title">Prathamesh Broadband</span><span class="book-spine-mark">↗</span></span>
+  <span class="book-face book-cover"><span class="book-cover-head" aria-hidden="true"><span>octavane</span><span>↗</span></span><span class="book-preview-frame"><img class="book-preview" src="assets/prathamesh.png" alt="Prathamesh Broadband published website preview" width="1707" height="960" loading="lazy" draggable="false"></span><span class="book-cover-info"><span class="book-cover-title">Prathamesh Broadband</span><span class="book-cover-category">Broadband · Business website</span></span></span>
+  <span class="book-face book-edge-back" aria-hidden="true"></span><span class="book-face book-edge-side" aria-hidden="true"></span><span class="book-face book-edge-top" aria-hidden="true"></span><span class="book-face book-edge-bottom" aria-hidden="true"></span>
+</a>
+<a class="shelf-book" href="https://everydaytracker.co.in/" target="_blank" rel="noopener noreferrer" data-project="everyday" data-open-project="everyday" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Explore Everyday Tracker" style="--book-color:#45534a">
+  <span class="book-face book-spine" aria-hidden="true"><span class="book-spine-index">03</span><span class="book-spine-title">Everyday Tracker</span><span class="book-spine-mark">↗</span></span>
+  <span class="book-face book-cover"><span class="book-cover-head" aria-hidden="true"><span>octavane</span><span>↗</span></span><span class="book-preview-frame"><img class="book-preview" src="assets/everyday.png" alt="Everyday Tracker published website preview" width="1707" height="960" loading="lazy" draggable="false"></span><span class="book-cover-info"><span class="book-cover-title">Everyday Tracker</span><span class="book-cover-category">Product · Web application</span></span></span>
+  <span class="book-face book-edge-back" aria-hidden="true"></span><span class="book-face book-edge-side" aria-hidden="true"></span><span class="book-face book-edge-top" aria-hidden="true"></span><span class="book-face book-edge-bottom" aria-hidden="true"></span>
+</a>
+<a class="shelf-book" href="https://wcbroadband.in/" target="_blank" rel="noopener noreferrer" data-project="wc" data-open-project="wc" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Explore WC Broadband" style="--book-color:#514d67">
+  <span class="book-face book-spine" aria-hidden="true"><span class="book-spine-index">04</span><span class="book-spine-title">WC Broadband</span><span class="book-spine-mark">↗</span></span>
+  <span class="book-face book-cover"><span class="book-cover-head" aria-hidden="true"><span>octavane</span><span>↗</span></span><span class="book-preview-frame"><img class="book-preview" src="assets/wc.png" alt="WC Broadband published website preview" width="1707" height="960" loading="lazy" draggable="false"></span><span class="book-cover-info"><span class="book-cover-title">WC Broadband</span><span class="book-cover-category">Broadband · Business website</span></span></span>
+  <span class="book-face book-edge-back" aria-hidden="true"></span><span class="book-face book-edge-side" aria-hidden="true"></span><span class="book-face book-edge-top" aria-hidden="true"></span><span class="book-face book-edge-bottom" aria-hidden="true"></span>
+</a>
+<a class="shelf-book" href="https://katorikitchen.netlify.app/" target="_blank" rel="noopener noreferrer" data-project="katori" data-open-project="katori" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Explore Katori Kitchen" style="--book-color:#764239">
+  <span class="book-face book-spine" aria-hidden="true"><span class="book-spine-index">05</span><span class="book-spine-title">Katori Kitchen</span><span class="book-spine-mark">↗</span></span>
+  <span class="book-face book-cover"><span class="book-cover-head" aria-hidden="true"><span>octavane</span><span>↗</span></span><span class="book-preview-frame"><img class="book-preview" src="assets/katori.png" alt="Katori Kitchen published website preview" width="1707" height="960" loading="lazy" draggable="false"></span><span class="book-cover-info"><span class="book-cover-title">Katori Kitchen</span><span class="book-cover-category">Restaurant · Demo</span></span></span>
+  <span class="book-face book-edge-back" aria-hidden="true"></span><span class="book-face book-edge-side" aria-hidden="true"></span><span class="book-face book-edge-top" aria-hidden="true"></span><span class="book-face book-edge-bottom" aria-hidden="true"></span>
+</a>
+<a class="shelf-book" href="https://miraromes.netlify.app/" target="_blank" rel="noopener noreferrer" data-project="mira" data-open-project="mira" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Explore Mira Roams" style="--book-color:#9e795b">
+  <span class="book-face book-spine" aria-hidden="true"><span class="book-spine-index">06</span><span class="book-spine-title">Mira Roams</span><span class="book-spine-mark">↗</span></span>
+  <span class="book-face book-cover"><span class="book-cover-head" aria-hidden="true"><span>octavane</span><span>↗</span></span><span class="book-preview-frame"><img class="book-preview" src="assets/mira.png" alt="Mira Roams published website preview" width="1707" height="960" loading="lazy" draggable="false"></span><span class="book-cover-info"><span class="book-cover-title">Mira Roams</span><span class="book-cover-category">Creator · Portfolio demo</span></span></span>
+  <span class="book-face book-edge-back" aria-hidden="true"></span><span class="book-face book-edge-side" aria-hidden="true"></span><span class="book-face book-edge-top" aria-hidden="true"></span><span class="book-face book-edge-bottom" aria-hidden="true"></span>
+</a>
+<a class="shelf-book" href="https://oddassembly.netlify.app/" target="_blank" rel="noopener noreferrer" data-project="odd" data-open-project="odd" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Explore Odd Assembly" style="--book-color:#55504a">
+  <span class="book-face book-spine" aria-hidden="true"><span class="book-spine-index">07</span><span class="book-spine-title">Odd Assembly</span><span class="book-spine-mark">↗</span></span>
+  <span class="book-face book-cover"><span class="book-cover-head" aria-hidden="true"><span>octavane</span><span>↗</span></span><span class="book-preview-frame"><img class="book-preview" src="assets/odd.png" alt="Odd Assembly published website preview" width="1707" height="960" loading="lazy" draggable="false"></span><span class="book-cover-info"><span class="book-cover-title">Odd Assembly</span><span class="book-cover-category">Creative agency · Demo</span></span></span>
+  <span class="book-face book-edge-back" aria-hidden="true"></span><span class="book-face book-edge-side" aria-hidden="true"></span><span class="book-face book-edge-top" aria-hidden="true"></span><span class="book-face book-edge-bottom" aria-hidden="true"></span>
+</a>
+<a class="shelf-book" href="https://luxeinteriorsdesign.netlify.app/" target="_blank" rel="noopener noreferrer" data-project="luxe" data-open-project="luxe" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Explore Luxe Interiors" style="--book-color:#82745d">
+  <span class="book-face book-spine" aria-hidden="true"><span class="book-spine-index">08</span><span class="book-spine-title">Luxe Interiors</span><span class="book-spine-mark">↗</span></span>
+  <span class="book-face book-cover"><span class="book-cover-head" aria-hidden="true"><span>octavane</span><span>↗</span></span><span class="book-preview-frame"><img class="book-preview" src="assets/luxe.png" alt="Luxe Interiors published website preview" width="1707" height="960" loading="lazy" draggable="false"></span><span class="book-cover-info"><span class="book-cover-title">Luxe Interiors</span><span class="book-cover-category">Interior design · Published showcase</span></span></span>
+  <span class="book-face book-edge-back" aria-hidden="true"></span><span class="book-face book-edge-side" aria-hidden="true"></span><span class="book-face book-edge-top" aria-hidden="true"></span><span class="book-face book-edge-bottom" aria-hidden="true"></span>
+</a>
+<a class="shelf-book" href="https://v-yu-industriespvt.netlify.app/" target="_blank" rel="noopener noreferrer" data-project="vyu" data-open-project="vyu" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Explore V’YU Industries" style="--book-color:#41545a">
+  <span class="book-face book-spine" aria-hidden="true"><span class="book-spine-index">09</span><span class="book-spine-title">V’YU Industries</span><span class="book-spine-mark">↗</span></span>
+  <span class="book-face book-cover"><span class="book-cover-head" aria-hidden="true"><span>octavane</span><span>↗</span></span><span class="book-preview-frame"><img class="book-preview" src="assets/vyu.png" alt="V’YU Industries published website preview" width="1707" height="960" loading="lazy" draggable="false"></span><span class="book-cover-info"><span class="book-cover-title">V’YU Industries</span><span class="book-cover-category">Copper · Manufacturing website</span></span></span>
+  <span class="book-face book-edge-back" aria-hidden="true"></span><span class="book-face book-edge-side" aria-hidden="true"></span><span class="book-face book-edge-top" aria-hidden="true"></span><span class="book-face book-edge-bottom" aria-hidden="true"></span>
+</a>
+<a class="shelf-book" href="https://faizdentalclinic.vercel.app/" target="_blank" rel="noopener noreferrer" data-project="faiz" data-open-project="faiz" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Explore Faiz Dental Clinic" style="--book-color:#45656a">
+  <span class="book-face book-spine" aria-hidden="true"><span class="book-spine-index">10</span><span class="book-spine-title">Faiz Dental Clinic</span><span class="book-spine-mark">↗</span></span>
+  <span class="book-face book-cover"><span class="book-cover-head" aria-hidden="true"><span>octavane</span><span>↗</span></span><span class="book-preview-frame"><img class="book-preview" src="assets/faiz.png" alt="Faiz Dental Clinic published website preview" width="1707" height="960" loading="lazy" draggable="false"></span><span class="book-cover-info"><span class="book-cover-title">Faiz Dental Clinic</span><span class="book-cover-category">Healthcare · Clinic website</span></span></span>
+  <span class="book-face book-edge-back" aria-hidden="true"></span><span class="book-face book-edge-side" aria-hidden="true"></span><span class="book-face book-edge-top" aria-hidden="true"></span><span class="book-face book-edge-bottom" aria-hidden="true"></span>
+</a></div>
+      <div class="bookshelf-ledge" aria-hidden="true"><span></span><span></span></div>
+    </div>
+    <p class="bookshelf-hint">Pull a project off the shelf<span aria-hidden="true"> ↗</span></p>
+    <p class="bookshelf-status sr-only" aria-live="polite" aria-atomic="true"></p>
+  </div>
+</section>
+<!-- PORTFOLIO END -->
+    <section id="big-statement" tabindex="-1" aria-label="Our belief"><p class="sr-only">The internet has enough ordinary. Your story is not a template. Let’s build something different.</p><div id="octV5"><div class="scroller" id="v5-scroller"><div class="track"><div class="stage" id="v5-stage" aria-hidden="true">
+<div class="grid" id="v5-grid"></div><div class="spot" id="v5-spot"></div><div class="cross" id="v5-cross"></div>
+<div class="ghostword" id="v5-ghost">ORDINARY.</div>
+<svg class="waveSvg" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true"><path class="blur" id="v5-waveblur" d="M-50 560 C 100 510 240 590 390 350 S 760 230 1060 -25"/><path id="v5-waveline" d="M-50 560 C 100 510 240 590 390 350 S 760 230 1060 -25"/></svg>
+<div class="scene intro" id="v5-intro"><p class="eyebrow">A MANIFESTO FOR A BETTER WEB</p><div class="line" id="v5-i1">THE INTERNET</div><div class="line" id="v5-i2">HAS ENOUGH</div><div class="line orangeText letters" id="v5-i3"></div><p class="bodycopy" id="v5-ibody">There are millions of websites. Very few feel like they couldn't belong to anyone else.</p></div>
+<div class="scene pattern" id="v5-pattern"><p class="eyebrow">THE SAME DESIGN. OVER AND OVER.</p><div class="line" id="v5-p1">COPY.</div><div class="line" id="v5-p2">PASTE.</div><div class="line" id="v5-p3">REPEAT.</div></div>
+<div class="ticker" id="v5-ticker"><p id="v5-tickermove">GENERIC / EXPECTED / FORGETTABLE / GENERIC / EXPECTED / FORGETTABLE / GENERIC / EXPECTED / FORGETTABLE /</p></div>
+<div class="tunnel" id="v5-tunnel"><div class="target" id="v5-target"></div><div id="v5-browserstack"></div></div>
+<div class="question" id="v5-question"><p class="eyebrow">SAME OLD WEBSITES. SAME OLD STORIES.</p><div class="line" id="v5-q1">SO WHY</div><div class="line" id="v5-q2">SETTLE FOR</div><div class="line outline" id="v5-q3">A TEMPLATE?</div><div class="caption" id="v5-q4">YOUR BUSINESS DESERVES MORE.</div></div>
+<div class="cream" id="v5-cream"><div class="ornaments"><div class="number">03</div><svg class="ribbon" id="v5-ribbon" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true"><path d="M-110 590 C80 600 170 470 300 520 S530 645 660 390 S840 245 1100 280"/><path d="M-110 605 C80 615 170 485 300 535 S530 660 660 405 S840 260 1100 295"/><path d="M-110 620 C80 630 170 500 300 550 S530 675 660 420 S840 275 1100 310"/><path d="M-110 635 C80 645 170 515 300 565 S530 690 660 435 S840 290 1100 325"/></svg></div><div class="stamp">IDEAS<br>IN MOTION<br>✦<br>OCTAVANE</div><div class="creamContent"><p class="eyebrow" id="v5-c0">BREAK THE PATTERN / 03</p><div class="line" id="v5-c1">YOUR STORY</div><div class="line" id="v5-c2">ISN'T A</div><div class="line orangeText" id="v5-c3">TEMPLATE.</div><p class="bodycopy" id="v5-c4">It deserves its own rhythm, its own space, its own presence.</p></div></div>
+<div class="orangeWipe" id="v5-wipe"></div>
+<div class="scene final" id="v5-final"><p class="eyebrow">THEN LET'S MAKE IT REAL.</p><div class="line" id="v5-f1">LET'S BUILD</div><div class="line" id="v5-f2">SOMETHING</div><div class="line bright" id="v5-f3" aria-label="DIFFERENT."><span aria-hidden="true">DI<em class="oct-italic">ff</em>ERENT.</span></div><div class="underline" id="v5-under"></div><p class="bodycopy" id="v5-f4">THOUGHTFUL DESIGN. SMART DEVELOPMENT. REAL IMPACT.</p></div>
+<div class="scene services" id="v5-services"><p class="eyebrow">04 / THE NEXT CHAPTER</p><div class="line" id="v5-next">WHAT<br>WE DO<span style="color:#fff8ee">.</span></div><p class="bodycopy">TURNING IDEAS INTO DIGITAL EXPERIENCES.</p></div>
+<div class="meta"><span><b>OCT / 03</b> &nbsp; OUR BELIEF</span><span class="section-name" id="v5-phase">01 / THE STATEMENT</span></div><div class="rule"></div><div class="bottom"><span id="v5-chapter">THE THOUGHT</span><span><b id="v5-count">00</b> / 100</span></div>
+</div></div></div>
+</div></section>
+<section id="services" aria-label="What we do"><noscript><div class="services-fallback"><h2>What we do.</h2><p>Websites and digital experiences for businesses, brands and creators.</p><a class="button button--orange" href="#contact">Discuss your project ↗</a></div></noscript></section>
+<!-- OCTAVANE / SECTION 04. Insert once, immediately after Section 03. -->
+<section class="oct-contact" id="contact" aria-labelledby="oct-contact-heading" data-oct-contact>
+  <div class="oct-finale">
+    <header class="oct-topline">
+      <span class="oct-chapter"><span class="oct-chapter-dot" aria-hidden="true"></span>04 / YOUR TURN</span>
+      <span class="oct-brand-mini">OCTAVANE® <span>IDEAS IN MOTION.</span></span>
+    </header>
+
+    <div class="oct-hero-grid">
+      <div class="oct-hero-copy">
+        <h2 class="oct-stage-heading" id="oct-contact-heading" aria-label="The next project could be yours.">
+          <span class="oct-wordline"><span>THE NEXT</span></span>
+          <span class="oct-wordline"><span>PROJECT</span></span>
+          <span class="oct-wordline"><span>COULD BE</span></span>
+          <span class="oct-wordline oct-wordline-last"><span><em class="oct-italic contact-yours">YOURS<span class="oct-dot">.</span></em></span></span>
+        </h2>
+        <span class="oct-heading-underline" aria-hidden="true"></span>
+      </div>
+
+      <div class="oct-hero-right">
+        <div class="oct-orbit-zone" aria-hidden="true">
+          <span class="oct-orbit-caption">IDEAS IN MOTION / ∞</span>
+          <svg class="oct-orbit-svg" viewBox="0 0 580 210" fill="none" focusable="false" aria-hidden="true">
+            <g class="oct-orbit-outer">
+              <circle cx="235" cy="105" r="91" pathLength="1"/>
+              <ellipse cx="235" cy="105" rx="69" ry="91" pathLength="1"/>
+              <ellipse cx="235" cy="105" rx="46" ry="91" pathLength="1"/>
+              <ellipse cx="235" cy="105" rx="23" ry="91" pathLength="1"/>
+              <ellipse cx="235" cy="105" rx="7" ry="91" pathLength="1"/>
+            </g>
+            <g class="oct-orbit-inner">
+              <ellipse cx="315" cy="105" rx="95" ry="91" pathLength="1"/>
+              <circle cx="365" cy="105" r="75" pathLength="1"/>
+              <circle cx="401" cy="105" r="54" pathLength="1"/>
+              <circle cx="424" cy="105" r="35" pathLength="1"/>
+              <circle cx="437" cy="105" r="18" pathLength="1"/>
+              <circle cx="444" cy="105" r="7" pathLength="1"/>
+            </g>
+            <circle class="oct-orbit-accent" cx="444" cy="105" r="3.2" />
+          </svg>
+        </div>
+
+        <form class="oct-editorial-form" id="oct-enquiry" novalidate data-recipient="octavane.work@gmail.com" data-endpoint="">
+          <div class="oct-form-row oct-to-row">
+            <span class="oct-form-label">TO</span>
+            <div class="oct-form-content oct-to-content">
+              <a class="oct-recipient" id="oct-recipient" aria-label="Email Octavane" href="mailto:octavane.work@gmail.com">octavane.work@gmail.com</a>
+              <button class="oct-copy" type="button" id="oct-copy-email" disabled>COPY EMAIL <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <div class="oct-form-row">
+            <label class="oct-form-label" for="oct-name">NAME</label>
+            <div class="oct-form-content">
+              <input id="oct-name" name="name" type="text" autocomplete="name" placeholder="What should we call you?" minlength="2" maxlength="100" required aria-describedby="oct-name-error" />
+              <span class="oct-field-error" id="oct-name-error" data-error-for="name" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="oct-form-row">
+            <label class="oct-form-label" for="oct-email">FROM</label>
+            <div class="oct-form-content">
+              <input id="oct-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address." maxlength="254" required aria-describedby="oct-email-error" />
+              <span class="oct-field-error" id="oct-email-error" data-error-for="email" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="oct-form-row">
+            <label class="oct-form-label" for="oct-subject">SUBJECT</label>
+            <div class="oct-form-content oct-select-wrap">
+              <select id="oct-subject" name="subject" required aria-describedby="oct-subject-error">
+                <option value="" selected disabled>Choose a reason for your message.</option>
+                <option value="New website">A new website</option>
+                <option value="Website redesign">A website redesign</option>
+                <option value="Online store">An online store</option>
+                <option value="Business tool">A digital tool / product</option>
+                <option value="Collaboration">A collaboration</option>
+                <option value="Something else">Something else entirely</option>
+              </select>
+              <span class="oct-select-caret" aria-hidden="true">⌄</span>
+              <span class="oct-field-error" id="oct-subject-error" data-error-for="subject" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="oct-form-row oct-message-row">
+            <label class="oct-form-label" for="oct-message">MESSAGE</label>
+            <div class="oct-form-content">
+              <textarea id="oct-message" name="message" rows="3" minlength="12" maxlength="5000" placeholder="Tell us about your idea. No perfect brief needed." required aria-describedby="oct-message-error"></textarea>
+              <span class="oct-field-error" id="oct-message-error" data-error-for="message" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="oct-submit-row">
+            <button type="submit" class="oct-submit" id="oct-submit" disabled><span>OPEN EMAIL DRAFT</span><span class="oct-submit-arrow" aria-hidden="true">↗</span></button>
+          </div>
+          <p class="oct-form-status" role="status" aria-live="polite" id="oct-form-status"></p>
+          <p class="oct-privacy-note">Opens your email app with your message ready to send.</p>
+          <noscript><p>Use the email address above to send your enquiry.</p></noscript>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="oct-epilogue" aria-label="Octavane footer">
+    <div class="oct-footer-top"><span>INDEPENDENT DIGITAL STUDIO</span><a href="#home" class="oct-back-top">Back to top <span aria-hidden="true">↑</span></a></div>
+    <div class="oct-footer-logo" aria-label="Octavane Studio">octavane<span>.</span></div>
+    <div class="oct-footer-finish"><p>Ideas in Motion.</p><nav aria-label="Footer navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav></div>
+    <div class="oct-footer-bottom"><a href="mailto:octavane.work@gmail.com">octavane.work@gmail.com</a><span>© <span id="oct-year">2026</span> Octavane</span></div>
+  </footer>
+</section>
+
+  </main>
+  <!-- Decorative: Home remains available to assistive technology throughout. -->
+  <div class="opening" id="octavane-opening" aria-hidden="true" hidden>
+    <div class="opening__curtain"></div>
+    <div class="opening__lockup">
+      <div class="opening__mark"><svg viewBox="0 0 80 80" aria-hidden="true"><path class="opening__half opening__half--left" fill="currentColor" d="M38 3H28Q25 3 22 6L5 23Q2 26 2 30V50Q2 54 5 57L22 74Q25 77 28 77H38V63L19 45Q15 40 19 35L38 17Z"/><path class="opening__half opening__half--right" fill="#ff761a" d="M42 3H52Q55 3 58 6L75 23Q78 26 78 30V50Q78 54 75 57L58 74Q55 77 52 77H42V63L61 45Q65 40 61 35L42 17Z"/></svg></div>
+      <div class="opening__wordmark"><span>octavane</span></div>
+      <div class="opening__tagline">Ideas in Motion</div>
+    </div>
+  </div>
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title" aria-describedby="project-dialog-brief">
+    <button class="project-dialog-close" type="button" aria-label="Close project details" autofocus>×</button>
+    <div class="project-dialog-layout"><div class="project-dialog-image"><img alt="" width="1707" height="960"></div>
+    <div class="project-dialog-copy"><p class="project-dialog-category"></p><h2 id="project-dialog-title"></h2><p id="project-dialog-brief"></p><ul class="project-dialog-highlights"></ul><a class="button button--orange project-dialog-visit" target="_blank" rel="noopener noreferrer">Visit Website <span aria-hidden="true">↗</span></a><p class="project-dialog-domain"></p></div></div>
+  </dialog>
+  <script src="opening.js?v=editorial-v2b"></script>
+  <script type="module" src="home.js?v=scroll-fix"></script>
+<script type="module" src="statement.js?v=scroll-fix"></script>
+<script src="section04.js?v=scroll-fix" defer></script>
+<script type="module" src="playground-init.mjs?v=scroll-fix"></script>
+</body>
+</html>
