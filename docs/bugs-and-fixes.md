@@ -7,6 +7,7 @@
 - **Root-absolute `404.html` asset paths**: Changed `/favicon.svg`, `/assets/...`, and `/` to relative paths so subfolder deployments (`/v0.1/`) resolve cleanly.
 - **Dark Mode hero & services headline contrast**: `:root[data-theme="dark"]` initially did not restore `--studio-paper`, `--oct-paper`, and `--white`, leaving those variables dark after toggling from Light Mode. Restored all V0 Live dark custom properties inside `:root[data-theme="dark"]`.
 - **Mobile `390px` header overflow**: Adding `.theme-toggle` beside `.header-cta` pushed `.mobile-menu-toggle` past `375px` client width. Tightened header padding/gaps/icon sizes at `@media (max-width: 520px)` so all 4 controls fit cleanly with zero horizontal overflow at `360px`, `375px`, and `390px`.
+- **Duplicate `<select>` caret & active service tab seam (`v0.1` polish)**: Forced `appearance: none` + `select::picker-icon { display: none; }` on `#oct-subject`, removed duplicate `box-shadow` seam on `.opg__tab[aria-selected="true"]`, boosted Dark Mode `.theme-toggle` visibility, and deepened Light Mode `#octV5 .question` readability scrim.
 
 ## Open — Queued for `v0.2` (Scroll Optimization)
 - **Hero scroll lock (`home.js`, `hero-playback.mjs`)**: First downward scroll/swipe triggers a 3.2s unskippable scroll lock and calls `preventDefault()` on `touchmove`.
