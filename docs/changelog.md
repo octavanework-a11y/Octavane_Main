@@ -1,0 +1,15 @@
+# Changelog
+
+## `v0.1` — 2026-12-30 (`Ideations-by-Naman`)
+- Added warm editorial **Light Mode** as the default theme across all 4 sections, opening curtain, header/mobile menu, modals, and `404.html`.
+- Added minimalist header **Light / Dark theme toggle** (`.theme-toggle`) with zero-FOUC inline initialization, `localStorage` persistence, and cross-tab `storage` sync.
+- Parameterized Hero `<svg class="hero-orbit">` fills and trails with CSS theme variables.
+- Updated `project-dialog.mjs` Web Animations morph to read computed theme tokens (`--dialog-bg`, `--dialog-border`, `--dialog-shadow`).
+- Added curated `LIGHT_PALETTE` and instant `octavane:theme-change` redraw support to `playground/scene-engine.mjs`.
+- Preserved Dark Mode faithfully when toggled to dark.
+- Added Project Knowledge Hub (`index.md` + `docs/`).
+- Set up Beat 4 (`.cream`) contrast interruption as warm charcoal obsidian (`#18191a`) with cream text in Light Mode.
+
+## `V0 Live` — 2026-12-30 (`main`, `v0-live`)
+- Extracted unmodified production baseline from `octavane_currentworking_12-11-2026.zip` (61 files).
+- Published baseline to `octavanework-a11y/Octavane_Main` (`main`, branch `v0-live`, tag `v0-live`, Release `V0 Live — Baseline`).

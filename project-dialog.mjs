@@ -39,20 +39,30 @@ export function setupProjectDialog(reduced){
     dialog.dataset.state='closed';closing=false;document.body.style.overflow=previousOverflow;
     if(opener?.isConnected)opener.focus({preventScroll:true});
   }
+  function dialogTokens(){
+    const s=getComputedStyle(document.documentElement);
+    return {
+      bg:s.getPropertyValue('--dialog-bg').trim()||'#fbf9f4',
+      border:s.getPropertyValue('--dialog-border').trim()||'rgba(20, 22, 22, 0.16)',
+      shadow:s.getPropertyValue('--dialog-shadow').trim()||'0 30px 90px rgba(20, 22, 22, 0.22)',
+    };
+  }
   function close(){
     if(!dialog.open||closing)return;
     closing=true;
     const from=proxy?.getBoundingClientRect()||image.getBoundingClientRect();
     const to=source?.getBoundingClientRect();
     const copyOpacity=getComputedStyle(copy).opacity;
-    const shellColor=getComputedStyle(dialog).backgroundColor;
+    const shellStyle=getComputedStyle(dialog);
+    const shellColor=shellStyle.backgroundColor;
+    const tokens=dialogTokens();
     clearMotion();
     if(isReduced()||typeof dialog.animate!=='function'){finalize();return;}
     dialog.classList.add('is-morphing','is-closing');dialog.dataset.state='closing';
     makeProxy(from);
     animate(copy,[{opacity:copyOpacity,transform:'translateY(0)'},{opacity:0,transform:'translateY(10px)'}],{duration:180,easing:'ease-in'});
     animate(closeButton,[{opacity:1},{opacity:0}],{duration:180});
-    animate(dialog,[{backgroundColor:shellColor,borderColor:'#ffffff28',boxShadow:'0 30px 120px #0008'},{backgroundColor:'transparent',borderColor:'transparent',boxShadow:'0 0 0 #0000'}],{duration:230,easing:'ease-in'});
+    animate(dialog,[{backgroundColor:shellColor,borderColor:tokens.border,boxShadow:tokens.shadow},{backgroundColor:'transparent',borderColor:'transparent',boxShadow:'0 0 0 #0000'}],{duration:230,easing:'ease-in'});
     const destination=valid(to)?{...rectFrame(to),borderRadius:'2px',opacity:1}:{...rectFrame(from),borderRadius:'12px',opacity:0};
     const flight=animate(proxy,valid(to)?flightFrames(from,to,false):[{opacity:1},{opacity:0}],{duration:560,easing:'cubic-bezier(.65,0,.2,1)'});
     flight.onfinish=finalize;deadline=setTimeout(finalize,680);
@@ -73,7 +83,8 @@ export function setupProjectDialog(reduced){
     if(isReduced()||typeof dialog.animate!=='function'||!valid(from)){finishOpen();return;}
     const to=image.getBoundingClientRect();
     source.classList.add('is-zoom-source');dialog.classList.add('is-morphing');makeProxy(from);
-    animate(dialog,[{backgroundColor:'transparent',borderColor:'transparent',boxShadow:'0 0 0 #0000'},{backgroundColor:'#1a1e1d',borderColor:'#ffffff28',boxShadow:'0 30px 120px #0008'}],{duration:440,delay:140,easing:'ease-out'});
+    const tokens=dialogTokens();
+    animate(dialog,[{backgroundColor:'transparent',borderColor:'transparent',boxShadow:'0 0 0 #0000'},{backgroundColor:tokens.bg,borderColor:tokens.border,boxShadow:tokens.shadow}],{duration:440,delay:140,easing:'ease-out'});
     animate(copy,[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],{duration:440,delay:230,easing:'cubic-bezier(.22,1,.36,1)'});
     animate(closeButton,[{opacity:0},{opacity:1}],{duration:240,delay:350});
     const flight=animate(proxy,flightFrames(from,to,true),{duration:720,easing:'cubic-bezier(.2,.85,.2,1)'});

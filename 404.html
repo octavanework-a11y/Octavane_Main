@@ -3,22 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141616">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f2ea">
+  <script>
+    try {
+      var t = localStorage.getItem('octavane:theme');
+      t = t === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      var cs = document.querySelector('meta[name="color-scheme"]');
+      if (cs) cs.content = t;
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.content = t === 'dark' ? '#111213' : '#f6f2ea';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
   <title>Page not found — Octavane Studio</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <style>
-    @font-face { font-family: Manrope; src: url('/assets/manrope-variable.ttf') format('truetype'); font-weight: 200 800; font-display: swap; }
-    body { box-sizing: border-box; min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 2rem; background: #141616; color: #fff; font: 1rem/1.5 Manrope, sans-serif; }
+    @font-face { font-family: Manrope; src: url('assets/manrope-variable.ttf') format('truetype'); font-weight: 200 800; font-display: swap; }
+    :root, :root[data-theme="light"] { color-scheme: light; --bg: #f6f2ea; --fg: #141616; --muted: #524d47; --accent: #c43d00; }
+    :root[data-theme="dark"] { color-scheme: dark; --bg: #141616; --fg: #f5f1e9; --muted: #cfc9c0; --accent: #ff761a; }
+    body { box-sizing: border-box; min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 2rem; background: var(--bg); color: var(--fg); font: 1rem/1.5 Manrope, sans-serif; }
     main { max-width: 36rem; }
-    h1 { margin: 0; font-size: clamp(2.5rem, 9vw, 5rem); line-height: 1.04; }
-    a { display: inline-block; margin-top: .5rem; color: #ff761a; font-weight: 800; text-underline-offset: .2em; }
+    h1 { margin: 0; font-size: clamp(2.5rem, 9vw, 5rem); line-height: 1.04; letter-spacing: -0.04em; }
+    p { color: var(--muted); }
+    a { display: inline-block; margin-top: .5rem; color: var(--accent); font-weight: 800; text-underline-offset: .2em; }
   </style>
 </head>
 <body>
   <main>
     <h1>Page not found.</h1>
     <p>Find our work, services and contact details on the homepage.</p>
-    <a href="/">Back to Octavane</a>
+    <a href="./">Back to Octavane</a>
   </main>
 </body>
 </html>
