@@ -13,6 +13,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/bodoni-moda-italic.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="opening.css">
   <link rel="stylesheet" href="styles.css">
   <script>
     document.documentElement.classList.add('js-ready');
@@ -44,7 +45,7 @@
   <header class="site-header" id="site-header">
     <div class="site-header__inner">
       <a class="brand" href="#act-gate" data-go-act="gate" aria-label="Octavane gallery entrance">
-        <svg class="brand__mark" viewBox="0 0 80 80" width="20" height="20" aria-hidden="true" focusable="false">
+        <svg class="brand__mark" viewBox="0 0 80 80" width="32" height="32" aria-hidden="true" focusable="false">
           <path fill="currentColor" d="M38 3H28Q25 3 22 6L5 23Q2 26 2 30V50Q2 54 5 57L22 74Q25 77 28 77H38V63L19 45Q15 40 19 35L38 17Z"/>
           <path fill="#D85218" d="M42 3H52Q55 3 58 6L75 23Q78 26 78 30V50Q78 54 75 57L58 74Q55 77 52 77H42V63L61 45Q65 40 61 35L42 17Z"/>
         </svg>
@@ -398,6 +399,17 @@
     </div>
   </dialog>
 
+  <!-- Themed split-logo opening animation adapted from live octavane.pages.dev -->
+  <div class="opening" id="octavane-opening" aria-hidden="true" hidden>
+    <div class="opening__curtain"></div>
+    <div class="opening__lockup">
+      <div class="opening__mark"><svg viewBox="0 0 80 80" aria-hidden="true"><path class="opening__half opening__half--left" fill="currentColor" d="M38 3H28Q25 3 22 6L5 23Q2 26 2 30V50Q2 54 5 57L22 74Q25 77 28 77H38V63L19 45Q15 40 19 35L38 17Z"/><path class="opening__half opening__half--right" fill="#D85218" d="M42 3H52Q55 3 58 6L75 23Q78 26 78 30V50Q78 54 75 57L58 74Q55 77 52 77H42V63L61 45Q65 40 61 35L42 17Z"/></svg></div>
+      <div class="opening__wordmark"><span>octavane</span></div>
+      <div class="opening__tagline">Ideas in Motion</div>
+    </div>
+  </div>
+
+  <script src="js/opening.js"></script>
   <script type="module" src="js/main.mjs"></script>
 </body>
 </html>

@@ -31,7 +31,7 @@
   --sans: 'Manrope', system-ui, -apple-system, sans-serif;
   --serif: 'Bodoni Moda', Georgia, serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-h: 68px;
+  --header-h: 76px;
 }
 
 *,
@@ -261,12 +261,19 @@ html.is-dark .cinema-grain {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   color: inherit;
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.96rem;
-  letter-spacing: -0.025em;
+  font-size: 1.42rem;
+  letter-spacing: -0.04em;
+}
+
+.brand__mark {
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
 }
 
 .site-nav {
