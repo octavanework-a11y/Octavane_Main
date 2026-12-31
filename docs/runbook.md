@@ -28,3 +28,5 @@ Open `http://127.0.0.1:8765/`.
   4. Preview hub URL: `https://octavanework-a11y.github.io/Octavane_Main/`
      - V0 Live: `https://octavanework-a11y.github.io/Octavane_Main/v0-live/`
      - v0.1: `https://octavanework-a11y.github.io/Octavane_Main/v0.1/`
+     - Re-Main 2.0: `https://octavanework-a11y.github.io/Octavane_Main/re-main-2/`
+     - Re-Main Atelier 3D: `https://octavanework-a11y.github.io/Octavane_Main/re-main-atelier-3d/`

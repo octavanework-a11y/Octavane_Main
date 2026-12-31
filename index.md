@@ -6,7 +6,8 @@ Independent digital studio website for **Octavane** — zero-build static site (
 
 - **`main` (`V0 Live`)**: Strictly frozen baseline extracted from `misc/octavane_currentworking_12-11-2026.zip`.
 - **`Ideations-by-Naman`**: Active development branch for iterative batches (`v0.1` → `v0.2` → `v0.3`).
-- **Current Batch**: `v0.1` — Editorial Light Mode (default) + clean Light/Dark theme toggle.
+- **Current Batch**: `v0.1` — Editorial Light Mode (default) + clean Light/Dark theme toggle; plus `Re-Main-2/` and `Re-Main-Atelier-3D/` concepts.
+- **Preview Hub**: 4-preview GitHub Pages launcher on `gh-pages` (`v0-live/`, `v0.1/`, `re-main-2/`, `re-main-atelier-3d/`).
 - **Repository**: `https://github.com/octavanework-a11y/Octavane_Main`
 
 ## Stack
@@ -33,6 +34,8 @@ Main/
 ├── motion-model.mjs / motion-frame.mjs / hero-*.mjs     # Animation math & frame scheduler
 ├── playground/                 # Services interactive showcase + 2D Canvas scene engine
 ├── assets/                     # Fonts, brand logo, project & tunnel preview images
+├── Re-Main-2/                  # Re-Main 2.0 Vite + GSAP + Lenis editorial showcase (dist/ gitignored)
+├── Re-Main-Atelier-3D/         # Zero-build Three.js 3D Painter Atelier concept
 ├── docs/                       # Live project documentation hub
 └── misc/                       # Preserved original source archives (gitignored)
 ```

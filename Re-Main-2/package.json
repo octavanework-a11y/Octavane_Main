@@ -1,0 +1,20 @@
+{
+  "name": "octavane-re-main-2",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Octavane Re-Main 2.0 editorial web engineering studio showcase.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "gsap": "^3.12.7",
+    "lenis": "^1.1.20"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light;
+
+  --bg: #F7F6F2;
+  --surface: #EFECE5;
+  --ink: #111110;
+  --ink-muted: #55534C;
+  --ink-subtle: #66635B;
+  --line: rgba(17, 17, 16, 0.14);
+  --line-strong: rgba(17, 17, 16, 0.85);
+  --accent: #C84308;
+  --accent-mark: #E04F10;
+
+  --dark-bg: #111110;
+  --dark-surface: #1A1A18;
+  --dark-ink: #F7F6F2;
+  --dark-muted: #B6B3AA;
+  --dark-line: rgba(247, 246, 242, 0.16);
+  --dark-line-strong: rgba(247, 246, 242, 0.72);
+  --dark-accent: #FF6B2B;
+  --dark-error: #FF9575;
+
+  --font-sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --container: 84rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --header-h: 4rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

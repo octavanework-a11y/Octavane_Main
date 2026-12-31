@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F7F6F2">
+  <title>Octavane · Custom Web Engineering Studio</title>
+  <meta name="description" content="Octavane is a two-person web engineering studio co-founded by Naman Jain and Soham Pandit. Quiet white-label and overflow engineering for branding studios, plus select direct builds.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Octavane · Custom Web Engineering Studio">
+  <meta property="og:description" content="Faithful frontend craft, custom websites, and web applications for branding studios and select clients.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/bodoni-moda-italic.ttf" as="font" type="font/ttf" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Manrope";
+      src: url("./assets/manrope-variable.ttf") format("truetype");
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Bodoni Moda";
+      src: url("./assets/bodoni-moda-italic.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: italic;
+      font-display: swap;
+    }
+  </style>
+  <script>
+    document.documentElement.classList.add('js-ready');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#home" aria-label="Octavane home">
+        <svg class="brand__mark" viewBox="0 0 80 80" width="22" height="22" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M38 3H28Q25 3 22 6L5 23Q2 26 2 30V50Q2 54 5 57L22 74Q25 77 28 77H38V63L19 45Q15 40 19 35L38 17Z"/>
+          <path fill="#E04F10" d="M42 3H52Q55 3 58 6L75 23Q78 26 78 30V50Q78 54 75 57L58 74Q55 77 52 77H42V63L61 45Q65 40 61 35L42 17Z"/>
+        </svg>
+        <span class="brand__wordmark">octavane</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#partnering">Partnering</a>
+        <a href="#studio">Studio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="#work"><span>Work</span><span class="mobile-nav__idx" aria-hidden="true">01</span></a>
+      <a href="#partnering"><span>Partnering</span><span class="mobile-nav__idx" aria-hidden="true">02</span></a>
+      <a href="#studio"><span>Studio</span><span class="mobile-nav__idx" aria-hidden="true">03</span></a>
+      <a href="#contact"><span>Contact</span><span class="mobile-nav__idx" aria-hidden="true">04</span></a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero__meta" data-hero-rule>
+          <span class="mono-label">Web engineering studio</span>
+          <span class="mono-label">Naman Jain &amp; Soham Pandit</span>
+        </div>
+
+        <h1 class="hero__title">
+          Custom web engineering for branding studios and <em class="serif-accent">select</em> clients.
+        </h1>
+
+        <div class="hero__bottom" data-hero-fade>
+          <p class="hero__lead">
+            Octavane is a two-person web engineering studio co-founded by Naman Jain and Soham Pandit. We partner quietly with branding, packaging, and creative studios to translate design systems into fast, custom code, alongside select direct builds.
+          </p>
+
+          <div class="hero__aside">
+            <dl class="hero__facts">
+              <div>
+                <dt>Model</dt>
+                <dd>White-label &amp; overflow engineering, direct custom builds</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>Editorial brand sites, custom frontends, web applications</dd>
+              </div>
+            </dl>
+
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#work">View selected work <span aria-hidden="true">↓</span></a>
+              <a class="btn btn--quiet" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section class="section work-section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">01 / Selected work</p>
+          <div class="section-head__grid">
+            <h2 class="section-title" id="work-heading">Recent builds and studio concepts.</h2>
+            <p class="section-note">
+              Six curated brand, editorial, and product builds labelled plainly so you know what is shipped and what is a studio study.
+            </p>
+          </div>
+        </div>
+
+        <div class="work-layout">
+          <!-- 01 Lead Plate: Odd Assembly -->
+          <article class="work-lead" data-reveal>
+            <button
+              class="work-frame work-frame--lead work-frame--trigger"
+              type="button"
+              data-open-case="odd"
+              aria-label="Open case notes for Odd Assembly"
+            >
+              <img
+                src="./assets/odd.png"
+                alt="Odd Assembly concept website showing bold white typography overlaid on cold brew coffee bottles."
+                width="1707"
+                height="960"
+                fetchpriority="high"
+                data-parallax-img
+              >
+            </button>
+            <div class="work-lead__body">
+              <div class="work-meta">
+                <span class="work-idx">01</span>
+                <span class="work-tag">Creative agency · Concept demo</span>
+              </div>
+              <h3 class="work-title">Odd Assembly</h3>
+              <p class="work-summary">
+                Self-initiated agency showcase pairing Swiss-inspired display typography with warm packaging photography.
+              </p>
+              <div class="work-actions">
+                <button class="text-btn" type="button" data-open-case="odd" aria-haspopup="dialog" aria-controls="case-drawer">
+                  Case notes
+                </button>
+                <a class="text-link" href="https://oddassembly.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Odd Assembly live site">
+                  Live site <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02-05 Staggered Editorial Grid -->
+          <div class="work-grid">
+            <article class="work-card" data-reveal>
+              <button
+                class="work-frame work-frame--trigger"
+                type="button"
+                data-open-case="katori"
+                aria-label="Open case notes for Katori Kitchen"
+              >
+                <img
+                  src="./assets/katori.png"
+                  alt="Katori Kitchen demo website displaying an editorial serif wordmark over warm photography of shared dishes."
+                  width="1707"
+                  height="960"
+                  loading="lazy"
+                  data-parallax-img
+                >
+              </button>
+              <div class="work-card__body">
+                <div class="work-meta">
+                  <span class="work-idx">02</span>
+                  <span class="work-tag">Restaurant · Interactive demo</span>
+                </div>
+                <h3 class="work-title">Katori Kitchen</h3>
+                <p class="work-summary">
+                  Hospitality concept combining high-contrast serif display type with a working table-ordering preview.
+                </p>
+                <div class="work-actions">
+                  <button class="text-btn" type="button" data-open-case="katori" aria-haspopup="dialog" aria-controls="case-drawer">
+                    Case notes
+                  </button>
+                  <a class="text-link" href="https://katorikitchen.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Katori Kitchen live site">
+                    Live site <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-card work-card--offset" data-reveal>
+              <button
+                class="work-frame work-frame--trigger"
+                type="button"
+                data-open-case="luxe"
+                aria-label="Open case notes for Luxe Interiors"
+              >
+                <img
+                  src="./assets/luxe.png"
+                  alt="Luxe Interiors website homepage featuring calm residential interior photography and refined serif typography."
+                  width="1707"
+                  height="960"
+                  loading="lazy"
+                  data-parallax-img
+                >
+              </button>
+              <div class="work-card__body">
+                <div class="work-meta">
+                  <span class="work-idx">03</span>
+                  <span class="work-tag">Interior design · Published showcase</span>
+                </div>
+                <h3 class="work-title">Luxe Interiors</h3>
+                <p class="work-summary">
+                  Image-led interior design showcase presenting residential and commercial spaces with quiet pacing.
+                </p>
+                <div class="work-actions">
+                  <button class="text-btn" type="button" data-open-case="luxe" aria-haspopup="dialog" aria-controls="case-drawer">
+                    Case notes
+                  </button>
+                  <a class="text-link" href="https://luxeinteriorsdesign.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Luxe Interiors live site">
+                    Live site <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-card" data-reveal>
+              <button
+                class="work-frame work-frame--trigger"
+                type="button"
+                data-open-case="vyu"
+                aria-label="Open case notes for V’YU Industries"
+              >
+                <img
+                  src="./assets/vyu.png"
+                  alt="V’YU Industries website homepage showing close-up copper winding wire photography beside structured typography."
+                  width="1707"
+                  height="960"
+                  loading="lazy"
+                  data-parallax-img
+                >
+              </button>
+              <div class="work-card__body">
+                <div class="work-meta">
+                  <span class="work-idx">04</span>
+                  <span class="work-tag">Manufacturing · Business website</span>
+                </div>
+                <h3 class="work-title">V’YU Industries</h3>
+                <p class="work-summary">
+                  Product-led industrial website introducing copper winding-wire manufacturing with direct business enquiry paths.
+                </p>
+                <div class="work-actions">
+                  <button class="text-btn" type="button" data-open-case="vyu" aria-haspopup="dialog" aria-controls="case-drawer">
+                    Case notes
+                  </button>
+                  <a class="text-link" href="https://v-yu-industriespvt.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit V’YU Industries live site">
+                    Live site <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-card work-card--offset" data-reveal>
+              <button
+                class="work-frame work-frame--trigger"
+                type="button"
+                data-open-case="mira"
+                aria-label="Open case notes for Mira Roams"
+              >
+                <img
+                  src="./assets/mira.png"
+                  alt="Mira Roams portfolio demo showing warm cream editorial layout with a framed travel photograph."
+                  width="1707"
+                  height="960"
+                  loading="lazy"
+                  data-parallax-img
+                >
+              </button>
+              <div class="work-card__body">
+                <div class="work-meta">
+                  <span class="work-idx">05</span>
+                  <span class="work-tag">Creator portfolio · Portfolio demo</span>
+                </div>
+                <h3 class="work-title">Mira Roams</h3>
+                <p class="work-summary">
+                  Warm editorial portfolio concept for a food and travel creator focused on calm visual storytelling.
+                </p>
+                <div class="work-actions">
+                  <button class="text-btn" type="button" data-open-case="mira" aria-haspopup="dialog" aria-controls="case-drawer">
+                    Case notes
+                  </button>
+                  <a class="text-link" href="https://miraromes.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Mira Roams live site">
+                    Live site <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 06 Closing Spotlight: Everyday Tracker -->
+          <article class="work-lead work-lead--reverse" data-reveal>
+            <button
+              class="work-frame work-frame--lead work-frame--trigger"
+              type="button"
+              data-open-case="everyday"
+              aria-label="Open case notes for Everyday Tracker"
+            >
+              <img
+                src="./assets/everyday.png"
+                alt="Everyday Tracker web application landing page displaying workspace overview and account entry."
+                width="1707"
+                height="960"
+                loading="lazy"
+                data-parallax-img
+              >
+            </button>
+            <div class="work-lead__body">
+              <div class="work-meta">
+                <span class="work-idx">06</span>
+                <span class="work-tag">Product · Web application</span>
+              </div>
+              <h3 class="work-title">Everyday Tracker</h3>
+              <p class="work-summary">
+                Workspace web application pairing a focused public product introduction with structured account entry.
+              </p>
+              <div class="work-actions">
+                <button class="text-btn" type="button" data-open-case="everyday" aria-haspopup="dialog" aria-controls="case-drawer">
+                  Case notes
+                </button>
+                <a class="text-link" href="https://everydaytracker.co.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit Everyday Tracker live site">
+                  Live site <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Expandable Full Client Archive (04) -->
+        <div class="archive-block" data-reveal>
+          <button
+            class="archive-toggle"
+            type="button"
+            id="archive-toggle"
+            aria-expanded="false"
+            aria-controls="client-archive-panel"
+          >
+            <span class="archive-toggle__main">
+              <span class="archive-toggle__title">Full client archive</span>
+              <span class="archive-toggle__count mono-label">(04)</span>
+            </span>
+            <span class="archive-toggle__meta">
+              <span class="archive-toggle__hint">Additional shipped business sites</span>
+              <span class="archive-toggle__icon" aria-hidden="true">+</span>
+            </span>
+          </button>
+
+          <div class="archive-panel" id="client-archive-panel" hidden>
+            <p class="archive-panel__note">
+              Production websites built for commercial service operators. Hover any row on desktop to preview, or open full notes.
+            </p>
+            <ul class="index-list">
+              <li class="index-row" data-archive-row="linkway">
+                <span class="index-row__num">07</span>
+                <span class="index-row__name">Linkway Broadband</span>
+                <span class="index-row__meta">Telecom · Client website</span>
+                <span class="index-row__domain">linkway.co.in</span>
+                <span class="index-row__actions">
+                  <button class="text-btn" type="button" data-open-case="linkway" aria-haspopup="dialog" aria-controls="case-drawer" aria-label="Case notes for Linkway Broadband">Notes</button>
+                  <a class="text-link" href="https://linkway.co.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit Linkway Broadband live site">Visit <span aria-hidden="true">↗</span></a>
+                </span>
+              </li>
+              <li class="index-row" data-archive-row="prathamesh">
+                <span class="index-row__num">08</span>
+                <span class="index-row__name">Prathamesh Broadband</span>
+                <span class="index-row__meta">Telecom · Client website</span>
+                <span class="index-row__domain">prathameshbroadband.in</span>
+                <span class="index-row__actions">
+                  <button class="text-btn" type="button" data-open-case="prathamesh" aria-haspopup="dialog" aria-controls="case-drawer" aria-label="Case notes for Prathamesh Broadband">Notes</button>
+                  <a class="text-link" href="https://prathameshbroadband.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit Prathamesh Broadband live site">Visit <span aria-hidden="true">↗</span></a>
+                </span>
+              </li>
+              <li class="index-row" data-archive-row="wc">
+                <span class="index-row__num">09</span>
+                <span class="index-row__name">WC Broadband</span>
+                <span class="index-row__meta">Telecom · Client website</span>
+                <span class="index-row__domain">wcbroadband.in</span>
+                <span class="index-row__actions">
+                  <button class="text-btn" type="button" data-open-case="wc" aria-haspopup="dialog" aria-controls="case-drawer" aria-label="Case notes for WC Broadband">Notes</button>
+                  <a class="text-link" href="https://wcbroadband.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit WC Broadband live site">Visit <span aria-hidden="true">↗</span></a>
+                </span>
+              </li>
+              <li class="index-row" data-archive-row="faiz">
+                <span class="index-row__num">10</span>
+                <span class="index-row__name">Faiz Dental Clinic</span>
+                <span class="index-row__meta">Healthcare · Client website</span>
+                <span class="index-row__domain">faizdentalclinic.vercel.app</span>
+                <span class="index-row__actions">
+                  <button class="text-btn" type="button" data-open-case="faiz" aria-haspopup="dialog" aria-controls="case-drawer" aria-label="Case notes for Faiz Dental Clinic">Notes</button>
+                  <a class="text-link" href="https://faizdentalclinic.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Faiz Dental Clinic live site">Visit <span aria-hidden="true">↗</span></a>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partnering Workbench -->
+    <section class="section partnering-section" id="partnering" aria-labelledby="partnering-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">02 / Partnering</p>
+          <div class="section-head__grid">
+            <h2 class="section-title" id="partnering-heading">A quiet engineering partner for brand studios.</h2>
+            <p class="section-note">
+              You set the visual language, spacing, and restraint. We build it into clean, responsive code without loosening the grid, swapping typography, or adding page-builder weight.
+            </p>
+          </div>
+        </div>
+
+        <div class="workbench" data-reveal>
+          <div class="workbench-tabs" role="tablist" aria-label="Engagement models">
+            <button
+              class="workbench-tab"
+              type="button"
+              role="tab"
+              id="tab-white-label"
+              aria-selected="true"
+              tabindex="0"
+              data-mode-tab="white-label"
+            >
+              <span class="workbench-tab__idx">01</span>
+              <span>White-label build</span>
+            </button>
+            <button
+              class="workbench-tab"
+              type="button"
+              role="tab"
+              id="tab-overflow"
+              aria-selected="false"
+              tabindex="-1"
+              data-mode-tab="overflow"
+            >
+              <span class="workbench-tab__idx">02</span>
+              <span>Overflow sprint</span>
+            </button>
+            <button
+              class="workbench-tab"
+              type="button"
+              role="tab"
+              id="tab-direct"
+              aria-selected="false"
+              tabindex="-1"
+              data-mode-tab="direct"
+            >
+              <span class="workbench-tab__idx">03</span>
+              <span>Direct build</span>
+            </button>
+          </div>
+
+          <div class="workbench-panels">
+            <!-- Panel 1: White-label build -->
+            <div role="tabpanel" id="panel-white-label" aria-labelledby="tab-white-label" tabindex="0">
+              <div class="workbench-panel__inner">
+                <div class="workbench-top">
+                  <div class="workbench-intro">
+                    <span class="mono-label workbench-posture">Behind your studio name</span>
+                    <p class="workbench-summary">
+                      Built for branding, packaging, and creative studios that own the client relationship and creative direction. We engineer the frontend quietly in the background, matching spacing, typography, and restraint down to the pixel.
+                    </p>
+                  </div>
+                  <button class="btn btn--primary workbench-cta" type="button" data-select-topic="Studio partnership">
+                    <span>Start a white-label enquiry</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <ol class="workflow-grid">
+                  <li class="workflow-step">
+                    <span class="workflow-step__num">01</span>
+                    <h3 class="workflow-step__title">Design audit</h3>
+                    <p class="workflow-step__desc">Review Figma frames, grids, type scales, assets, and interaction notes before writing code.</p>
+                  </li>
+                  <li class="workflow-step">
+                    <span class="workflow-step__num">02</span>
+                    <h3 class="workflow-step__title">Architecture &amp; motion</h3>
+                    <p class="workflow-step__desc">Build semantic markup, clean CSS tokens, and restrained compositor-friendly motion.</p>
+                  </li>
+                  <li class="workflow-step">
+                    <span class="workflow-step__num">03</span>
+                    <h3 class="workflow-step__title">Responsive &amp; a11y QA</h3>
+                    <p class="workflow-step__desc">Verify breakpoints, keyboard flows, contrast, focus states, and reduced-motion behavior.</p>
+                  </li>
+                  <li class="workflow-step">
+                    <span class="workflow-step__num">04</span>
+                    <h3 class="workflow-step__title">Clean handover</h3>
+                    <p class="workflow-step__desc">Deliver readable repository code, deployment config, and documentation ready for launch.</p>
+                  </li>
+                </ol>
+
+                <ul class="workbench-deliverables">
+                  <li>Faithful Figma-to-code implementation with zero page-builder bloat</li>
+                  <li>Async-first written updates formatted cleanly for design reviews</li>
+                  <li>Production-ready static or modular build delivered under your banner</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Panel 2: Overflow sprint -->
+            <div role="tabpanel" id="panel-overflow" aria-labelledby="tab-overflow" hidden="until-found">
+              <div class="workbench-panel__inner">
+                <div class="workbench-top">
+                  <div class="workbench-intro">
+                    <span class="mono-label workbench-posture">Embedded during launch peaks</span>
+                    <p class="workbench-summary">
+                      Focused frontend engineering capacity when your internal team is stretched between brand launches, campaign microsites, or pitch deadlines. Step in cleanly, follow your conventions, and ship without slowing design review.
+                    </p>
+                  </div>
+                  <button class="btn btn--primary workbench-cta" type="button" data-select-topic="Studio partnership">
+                    <span>Discuss an overflow sprint</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <ol class="workflow-grid">
+                  <li class="workflow-step">
+                    <span class="workflow-step__num">01</span>
+                    <h3 class="workflow-step__title">Scope lock</h3>
+                    <p class="workflow-step__desc">Align on page count, component boundaries, reference motion, and exact review checkpoints.</p>
+                  </li>
+                  <li class="workflow-step">
+                    <span class="workflow-step__num">02</span>
+                    <h3 class="workflow-step__title">Rapid build loop</h3>
+                    <p class="workflow-step__desc">Ship live staging links early so designers inspect real type rendering and spacing in browser.</p>
+                  </li>
+                  <li class="workflow-step">
+                    <span class="workflow-step__num">03</span>
+                    <h3 class="workflow-step__title">Optical polish</h3>
+                    <p class="workflow-step__desc">Tighten line-wraps, hairline rules, scroll pacing, and mobile tap targets side by side.</p>
+                  </li>
+                  <li class="workflow-step">
+                    <span class="workflow-step__num">04</span>
+                    <h3 class="workflow-step__title">Zero-friction exit</h3>
+                    <p class="workflow-step__desc">Merge clean PRs or hand over a self-contained build with no lock-in or bloated tooling.</p>
+                  </li>
+                </ol>
+
+                <ul class="workbench-deliverables">
+                  <li>Campaign microsites, launch pages, and modular UI sections</li>
+                  <li>Live browser preview links throughout active development</li>
+                  <li>Clean code styled to match your existing repository conventions</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Panel 3: Direct build -->
+            <div role="tabpanel" id="panel-direct" aria-labelledby="tab-direct" hidden="until-found">
+              <div class="workbench-panel__inner">
+                <div class="workbench-top">
+                  <div class="workbench-intro">
+                    <span class="mono-label workbench-posture">Direct with both founders</span>
+                    <p class="workbench-summary">
+                      For founders and independent businesses commissioning a custom website or focused web application directly. You collaborate with Naman Jain and Soham Pandit from initial layout direction through final deployment.
+                    </p>
+                  </div>
+                  <button class="btn btn--primary workbench-cta" type="button" data-select-topic="Custom website">
+                    <span>Start a direct build enquiry</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <ol class="workflow-grid">
+                  <li class="workflow-step">
+                    <span class="workflow-step__num">01</span>
+                    <h3 class="workflow-step__title">Structure &amp; direction</h3>
+                    <p class="workflow-step__desc">Clarify positioning, honest content hierarchy, and the lightest architecture the project needs.</p>
+                  </li>
+                  <li class="workflow-step">
+                    <span class="workflow-step__num">02</span>
+                    <h3 class="workflow-step__title">Visual system &amp; build</h3>
+                    <p class="workflow-step__desc">Craft responsive typography, grid rhythm, and purposeful interactions directly in code.</p>
+                  </li>
+                  <li class="workflow-step">
+                    <span class="workflow-step__num">03</span>
+                    <h3 class="workflow-step__title">Content &amp; device QA</h3>
+                    <p class="workflow-step__desc">Check real copy, imagery, forms, accessibility, and mobile performance across viewports.</p>
+                  </li>
+                  <li class="workflow-step">
+                    <span class="workflow-step__num">04</span>
+                    <h3 class="workflow-step__title">Launch &amp; steady care</h3>
+                    <p class="workflow-step__desc">Deploy to fast static hosting with clean headers and optional ongoing improvements.</p>
+                  </li>
+                </ol>
+
+                <ul class="workbench-deliverables">
+                  <li>Custom brand, portfolio, or editorial marketing website</li>
+                  <li>Focused web applications, interactive menus, and product fronts</li>
+                  <li>Direct communication with the two engineers writing the code</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="capabilities" data-reveal>
+          <h3 class="capabilities__heading">Core capabilities</h3>
+          <ol class="cap-list">
+            <li class="cap-row">
+              <span class="cap-row__num">01</span>
+              <span class="cap-row__title">Custom brand &amp; editorial websites</span>
+              <p class="cap-row__desc">Semantic HTML, disciplined CSS architecture, and typographic hierarchy tuned for desktop and mobile.</p>
+            </li>
+            <li class="cap-row">
+              <span class="cap-row__num">02</span>
+              <span class="cap-row__title">Web applications &amp; interactive menus</span>
+              <p class="cap-row__desc">Product introductions, digital catalogues, ordering previews, and structured browser workflows.</p>
+            </li>
+            <li class="cap-row">
+              <span class="cap-row__num">03</span>
+              <span class="cap-row__title">Choreographed motion &amp; frontend craft</span>
+              <p class="cap-row__desc">Smooth compositor-friendly scroll choreography, native dialogs, and reduced-motion respect by default.</p>
+            </li>
+            <li class="cap-row">
+              <span class="cap-row__num">04</span>
+              <span class="cap-row__title">Performance, accessibility &amp; ongoing care</span>
+              <p class="cap-row__desc">Lightweight static delivery, keyboard-friendly navigation, clear contrast, and steady iteration.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio -->
+    <section class="section studio-section" id="studio" aria-labelledby="studio-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">03 / The studio</p>
+          <h2 class="section-title" id="studio-heading">Two engineers. Direct communication.</h2>
+        </div>
+
+        <div class="studio-grid" data-reveal>
+          <div class="studio-prose">
+            <p>
+              Octavane is deliberately small. Naman Jain and Soham Pandit handle every conversation, architectural decision, and line of frontend code together.
+            </p>
+            <p>
+              When a studio hands over a brand system or a Figma file, nothing is filtered through account managers or diluted by junior handoffs. We care about optical alignment, honest copy, fast load times, and code another engineer will enjoy reading six months later.
+            </p>
+          </div>
+
+          <dl class="studio-facts">
+            <div>
+              <dt>Founders</dt>
+              <dd>Naman Jain &amp; Soham Pandit</dd>
+            </div>
+            <div>
+              <dt>Delivery</dt>
+              <dd>Custom-coded frontends, clean architecture, maintainable handover</dd>
+            </div>
+            <div>
+              <dt>Craft bar</dt>
+              <dd>Editorial typography, responsive restraint, accessible defaults</dd>
+            </div>
+            <div>
+              <dt>Availability</dt>
+              <dd>Booking studio partnerships and select direct builds</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <section class="contact-band" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-intro" data-reveal>
+            <p class="eyebrow eyebrow--dark">04 / Contact</p>
+            <h2 class="contact-title" id="contact-heading">
+              Start a <em class="serif-accent">conversation.</em>
+            </h2>
+            <p class="contact-lead">
+              Have an upcoming client pitch, a Figma file ready for engineering, or a custom build in mind? Send a rough note with scope and timing. No polished brief needed.
+            </p>
+
+            <div class="email-block">
+              <span class="email-block__label">Direct email</span>
+              <a class="email-block__address" href="mailto:octavane.work@gmail.com">octavane.work@gmail.com</a>
+              <div class="email-block__actions">
+                <button class="copy-btn" type="button" id="copy-email" data-email="octavane.work@gmail.com">
+                  Copy address
+                </button>
+                <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+
+          <form
+            class="enquiry-form"
+            id="enquiry-form"
+            novalidate
+            data-recipient="octavane.work@gmail.com"
+            data-endpoint=""
+            data-reveal
+          >
+            <fieldset class="field-group">
+              <legend class="field-legend">Enquiry type</legend>
+              <div class="radio-row">
+                <label class="radio-pill">
+                  <input class="visually-hidden" type="radio" name="topic" value="Studio partnership" checked>
+                  <span>Studio partnership</span>
+                </label>
+                <label class="radio-pill">
+                  <input class="visually-hidden" type="radio" name="topic" value="Custom website">
+                  <span>Custom website</span>
+                </label>
+                <label class="radio-pill">
+                  <input class="visually-hidden" type="radio" name="topic" value="Web application">
+                  <span>Web application</span>
+                </label>
+                <label class="radio-pill">
+                  <input class="visually-hidden" type="radio" name="topic" value="General note">
+                  <span>General note</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="contact-name">Your name <span aria-hidden="true">*</span></label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  minlength="2"
+                  maxlength="100"
+                  required
+                  aria-describedby="name-error"
+                >
+                <span class="field-error" id="name-error" data-error-for="name" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="contact-email">Email address <span aria-hidden="true">*</span></label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  maxlength="254"
+                  required
+                  aria-describedby="email-error"
+                >
+                <span class="field-error" id="email-error" data-error-for="email" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="contact-studio">Studio or company <span class="field-optional">(optional)</span></label>
+              <input
+                id="contact-studio"
+                name="studio"
+                type="text"
+                autocomplete="organization"
+                maxlength="120"
+              >
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="contact-message">Project notes <span aria-hidden="true">*</span></label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                minlength="10"
+                maxlength="4000"
+                placeholder="Share a quick outline of the project, role, or timeline."
+                required
+                aria-describedby="message-error"
+              ></textarea>
+              <span class="field-error" id="message-error" data-error-for="message" aria-live="polite"></span>
+            </div>
+
+            <div class="form-footer">
+              <button class="btn btn--light" type="submit" id="submit-enquiry">
+                <span>Open email draft</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <p class="form-hint">Opens your email client with the note pre-filled.</p>
+            </div>
+
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <footer class="site-footer">
+          <div class="footer-signature" aria-hidden="true">octavane<span>.</span></div>
+
+          <div class="site-footer__top">
+            <a class="brand brand--dark" href="#home" aria-label="Octavane home">
+              <svg class="brand__mark" viewBox="0 0 80 80" width="20" height="20" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M38 3H28Q25 3 22 6L5 23Q2 26 2 30V50Q2 54 5 57L22 74Q25 77 28 77H38V63L19 45Q15 40 19 35L38 17Z"/>
+                <path fill="#FF6B2B" d="M42 3H52Q55 3 58 6L75 23Q78 26 78 30V50Q78 54 75 57L58 74Q55 77 52 77H42V63L61 45Q65 40 61 35L42 17Z"/>
+              </svg>
+              <span class="brand__wordmark">octavane</span>
+            </a>
+
+            <nav class="footer-nav" aria-label="Footer">
+              <a href="#work">Work</a>
+              <a href="#partnering">Partnering</a>
+              <a href="#studio">Studio</a>
+              <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+            </nav>
+          </div>
+
+          <div class="site-footer__bottom">
+            <span>Naman Jain &amp; Soham Pandit · <a href="mailto:octavane.work@gmail.com">octavane.work@gmail.com</a></span>
+            <span>© <span id="footer-year">2026</span> Octavane</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cursor-tracked floating preview plate for desktop archive rows (decorative) -->
+  <div class="archive-preview" id="archive-preview" aria-hidden="true">
+    <div class="archive-preview__frame">
+      <img id="archive-preview-img" src="./assets/linkway.png" alt="" width="1707" height="960">
+    </div>
+    <div class="archive-preview__meta">
+      <span id="archive-preview-idx">07</span>
+      <span id="archive-preview-name">Linkway Broadband</span>
+    </div>
+  </div>
+
+  <!-- Full-Height Slide-Over Case Drawer -->
+  <dialog
+    class="case-drawer"
+    id="case-drawer"
+    closedby="any"
+    aria-labelledby="drawer-title"
+    aria-describedby="drawer-brief"
+  >
+    <div class="case-drawer__panel">
+      <div class="case-drawer__bar">
+        <span class="case-drawer__meta" id="drawer-meta"></span>
+        <div class="case-drawer__controls">
+          <div class="case-drawer__pager">
+            <button class="drawer-nav-btn" type="button" id="drawer-prev" aria-label="Previous project">
+              <span aria-hidden="true">←</span> Prev
+            </button>
+            <button class="drawer-nav-btn" type="button" id="drawer-next" aria-label="Next project">
+              Next <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <button class="case-drawer__close" type="button" id="drawer-close" aria-label="Close case notes">
+            Close <span aria-hidden="true">×</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="case-drawer__body">
+        <div class="work-frame case-drawer__frame">
+          <img id="drawer-image" src="./assets/odd.png" alt="" width="1707" height="960">
+        </div>
+
+        <div class="case-drawer__header">
+          <h2 class="case-drawer__title" id="drawer-title"></h2>
+          <p class="case-drawer__brief" id="drawer-brief"></p>
+        </div>
+
+        <div class="case-drawer__section">
+          <h3 class="case-drawer__subhead">Engineering &amp; craft notes</h3>
+          <dl class="craft-grid" id="drawer-craft">
+            <div>
+              <dt>Architecture</dt>
+              <dd id="drawer-craft-arch"></dd>
+            </div>
+            <div>
+              <dt>Typography</dt>
+              <dd id="drawer-craft-type"></dd>
+            </div>
+            <div>
+              <dt>Interaction</dt>
+              <dd id="drawer-craft-interaction"></dd>
+            </div>
+            <div>
+              <dt>Delivery</dt>
+              <dd id="drawer-craft-delivery"></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="case-drawer__section">
+          <h3 class="case-drawer__subhead">Key elements</h3>
+          <ul class="case-drawer__highlights" id="drawer-highlights"></ul>
+        </div>
+
+        <div class="case-drawer__footer">
+          <a
+            class="btn btn--primary"
+            id="drawer-visit"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit live website <span aria-hidden="true">↗</span>
+          </a>
+          <span class="case-drawer__domain" id="drawer-domain"></span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

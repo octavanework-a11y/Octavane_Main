@@ -2,3 +2,5 @@ misc/*.zip
 .DS_Store
 Thumbs.db
 *.log
+node_modules/
+Re-Main-2/dist/

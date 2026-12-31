@@ -1,5 +1,9 @@
 # Changelog
 
+## `Ideations-by-Naman` — 2026-12-31 (`Re-Main-2`, `Re-Main-Atelier-3D`)
+- Added `Re-Main-2/` (Vite + GSAP + Lenis editorial showcase source, excluding `node_modules/` and `dist/`) and `Re-Main-Atelier-3D/` (zero-build Three.js 3D Painter Atelier) as separate folders on `Ideations-by-Naman`.
+- Published both concepts (`re-main-2/` built bundle and `re-main-atelier-3d/`) to `gh-pages` and updated the Preview Hub `index.html` to link all four live previews (`V0 Live`, `v0.1`, `Re-Main 2.0`, `Re-Main Atelier 3D`).
+
 ## `v0.1` — 2026-12-30 (`Ideations-by-Naman`)
 - Added warm editorial **Light Mode** as the default theme across all 4 sections, opening curtain, header/mobile menu, modals, and `404.html`.
 - Added minimalist header **Light / Dark theme toggle** (`.theme-toggle`) with zero-FOUC inline initialization, `localStorage` persistence, and cross-tab `storage` sync.
