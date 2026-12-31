@@ -98,12 +98,12 @@ html.is-dark body {
 }
 
 /* -----------------------------------------------------------
- *  FULL-BLEED PHOTOGRAPHIC 2.5D CINEMA STAGE
+ *  APPROVED PHOTOGRAPHIC FINALE (Acts 4 & 5) + UNIFIED PBR 3D CANVAS (Acts 0-3)
  * ----------------------------------------------------------- */
-.cinema-stage {
+.photo-finale {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: 5;
   overflow: hidden;
   background: var(--paper);
   pointer-events: none;
@@ -114,12 +114,9 @@ html.is-dark body {
   inset: 0;
   margin: 0;
   opacity: 0;
+  visibility: hidden;
   will-change: opacity, transform;
   transform: translateZ(0);
-}
-
-.scene-layer.is-visible {
-  opacity: 1;
 }
 
 .scene-layer img {
@@ -132,13 +129,20 @@ html.is-dark body {
   will-change: transform;
 }
 
-.scene-layer[data-scene="gate"] img {
-  object-position: 50% 56%;
-  transform-origin: 50% 58%;
+/* Unified Cohesive PBR 3D Museum World (Acts 0-3, fades out cleanly into Acts 4-5) */
+.cinema-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  display: block;
+  pointer-events: auto;
+  touch-action: pan-y;
 }
 
-.scene-layer[data-scene="doors"] img {
-  filter: blur(2.2px) saturate(0.88);
+html.no-webgl .cinema-canvas {
+  display: none;
 }
 
 .scene-layer[data-scene="master"] img {
@@ -154,28 +158,6 @@ html.is-dark body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-
-.scene-scrim--gate {
-  background:
-    linear-gradient(90deg, rgba(244, 241, 234, 0.05) 0%, rgba(244, 241, 234, 0.12) 48%, rgba(244, 241, 234, 0.62) 100%),
-    linear-gradient(180deg, rgba(244, 241, 234, 0.28) 0%, rgba(244, 241, 234, 0) 24%, rgba(244, 241, 234, 0.34) 100%);
-}
-
-.scene-scrim--hall {
-  background:
-    radial-gradient(ellipse at 50% 50%, rgba(248, 246, 240, 0.06) 0%, rgba(244, 241, 234, 0.28) 100%),
-    linear-gradient(180deg, rgba(244, 241, 234, 0.26) 0%, rgba(244, 241, 234, 0) 24%, rgba(244, 241, 234, 0.42) 100%);
-}
-
-.scene-scrim--archive {
-  background:
-    linear-gradient(180deg, rgba(244, 241, 234, 0.72) 0%, rgba(244, 241, 234, 0.42) 55%, rgba(244, 241, 234, 0.66) 100%);
-}
-
-.scene-scrim--doors {
-  background:
-    linear-gradient(180deg, rgba(244, 241, 234, 0.68) 0%, rgba(244, 241, 234, 0.34) 45%, rgba(244, 241, 234, 0.76) 100%);
 }
 
 .scene-scrim--master {
@@ -235,7 +217,7 @@ html.is-dark .cinema-grain {
 .scroll-track {
   position: relative;
   width: 100%;
-  height: 680vh;
+  height: 760vh;
   z-index: 0;
   pointer-events: none;
 }
@@ -589,11 +571,37 @@ html.is-dark .cinema-grain {
 }
 
 /* -----------------------------------------------------------
- *  ACT 0: EXTERIOR GATE + PORCELAIN WAVING PAINTER
+ *  ACT 0: SUNLIT ART GALLERY FOYER + LIVE 3D PAINTER
  * ----------------------------------------------------------- */
 .act-hud--gate {
   justify-content: flex-end;
-  padding-bottom: 64px;
+  padding-top: calc(var(--header-h) + 18px);
+  padding-bottom: 68px;
+}
+
+.foyer-plate {
+  position: fixed;
+  top: calc(var(--header-h) + 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  white-space: nowrap;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(250, 249, 245, 0.78);
+  backdrop-filter: blur(8px);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.foyer-plate__sep {
+  color: var(--accent);
 }
 
 .gate-grid {
@@ -601,63 +609,51 @@ html.is-dark .cinema-grain {
   width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 460px);
   align-items: end;
   gap: 40px;
 }
 
-.welcome-figure {
-  position: relative;
+.foyer-stage-window {
+  min-height: 54vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  pointer-events: none;
+}
+
+.stage-cue {
   margin: 0;
-  width: clamp(230px, 28vw, 390px);
-  justify-self: start;
-  margin-left: clamp(0px, 6vw, 88px);
-  margin-bottom: -14px;
-  pointer-events: auto;
-  cursor: pointer;
-  transform-origin: 50% 95%;
-  transition: transform 0.35s var(--ease);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(250, 249, 245, 0.74);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(8px);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  pointer-events: none;
 }
 
-.welcome-figure:hover {
-  transform: translateY(-4px) rotate(-1deg);
-}
-
-.welcome-figure.is-waving {
-  animation: gentle-wave 0.72s var(--ease);
-}
-
-@keyframes gentle-wave {
-  0% { transform: rotate(0deg) translateY(0); }
-  25% { transform: rotate(-3.2deg) translateY(-10px); }
-  55% { transform: rotate(2.4deg) translateY(-5px); }
-  80% { transform: rotate(-1.2deg) translateY(-2px); }
-  100% { transform: rotate(0deg) translateY(0); }
-}
-
-.welcome-figure img {
-  position: relative;
-  z-index: 2;
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 18px 28px rgba(17, 17, 16, 0.14));
-}
-
-.welcome-figure__shadow {
-  position: absolute;
-  left: 14%;
-  right: 14%;
-  bottom: 4px;
-  height: 22px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(17, 17, 16, 0.28) 0%, rgba(17, 17, 16, 0) 72%);
-  z-index: 1;
+.stage-cue--inline {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  backdrop-filter: none;
 }
 
 .gate-copy {
-  padding: 28px 0 36px;
+  padding: 28px 28px 30px;
   border-top: 1px solid var(--hairline-strong);
+  border-left: 1px solid var(--hairline);
+  background: rgba(248, 246, 240, 0.74);
+  backdrop-filter: blur(10px);
   pointer-events: auto;
 }
 
@@ -711,148 +707,77 @@ html.is-dark .cinema-grain {
 }
 
 /* -----------------------------------------------------------
- *  ACT 1: 3D PERSPECTIVE FULL-COLOR MUSEUM CANVASES
+ *  ACT 1: LIVE 3D WOODEN EASEL STANDS + CURATOR STRIP
  * ----------------------------------------------------------- */
 .act-hud--gallery {
-  justify-content: center;
-  padding-top: calc(var(--header-h) + 18px);
-  padding-bottom: 78px;
+  justify-content: stretch;
+  padding-top: calc(var(--header-h) + 12px);
+  padding-bottom: 68px;
 }
 
 .gallery-stage {
   max-width: 1320px;
   width: 100%;
+  height: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  justify-content: space-between;
   align-items: center;
+  gap: 16px;
+  pointer-events: none;
 }
 
-.frames-viewport {
-  position: relative;
-  width: 100%;
-  height: clamp(290px, 54vh, 520px);
-  perspective: 1600px;
+.gallery-top-caption {
   display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 4px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.gallery-top-caption .eyebrow {
   justify-content: center;
-  pointer-events: auto;
+  margin-bottom: 0;
 }
 
-.museum-frame {
-  position: absolute;
-  width: min(680px, 64vw);
-  margin: 0;
-  padding: 14px;
-  background: #141413;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 34px 80px rgba(17, 17, 16, 0.34), 0 8px 20px rgba(17, 17, 16, 0.16);
-  transform-style: preserve-3d;
-  transition: transform 0.72s var(--ease), opacity 0.6s var(--ease), filter 0.6s var(--ease);
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-.museum-frame::before {
-  content: '';
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: -24px;
-  height: 18px;
-  background: radial-gradient(ellipse at center, rgba(17, 17, 16, 0.28) 0%, rgba(17, 17, 16, 0) 72%);
-  pointer-events: none;
-}
-
-.museum-frame__mat {
-  background: #FAF9F5;
-  padding: 14px;
-  border: 1px solid rgba(17, 17, 16, 0.08);
-}
-
-.museum-frame__aperture {
-  aspect-ratio: 16 / 9;
+.no-webgl-gallery {
+  display: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
   width: 100%;
-  overflow: hidden;
-  background: #ECEAE4;
+  max-width: 960px;
+  pointer-events: auto;
 }
 
-/* Crop baked 15px Windows scrollbar cleanly */
-.museum-frame__aperture img {
-  display: block;
-  width: calc(100% + 16px);
-  max-width: none;
-  height: 100%;
+html.no-webgl .no-webgl-gallery {
+  display: grid;
+}
+
+.no-webgl-card {
+  border: 1px solid var(--hairline-strong);
+  background: var(--paper-pure);
+  padding: 8px;
+  text-align: left;
+  font: 600 0.8rem/1.3 var(--sans);
+  cursor: pointer;
+}
+
+.no-webgl-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  object-position: left top;
-}
-
-.museum-frame__label {
-  position: absolute;
-  right: 0;
-  top: -24px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  opacity: 0;
-  transition: opacity 0.35s var(--ease);
-}
-
-.museum-frame[data-pos="center"] .museum-frame__label {
-  opacity: 1;
-}
-
-.museum-frame[data-pos="center"] {
-  z-index: 30;
-  opacity: 1;
-  transform: translate3d(0, 0, 0) rotateY(0deg);
-}
-
-.museum-frame[data-pos="left-1"] {
-  z-index: 20;
-  opacity: 0.88;
-  filter: brightness(0.92);
-  transform: translate3d(-66%, 0, -240px) rotateY(28deg) scale(0.84);
-}
-
-.museum-frame[data-pos="right-1"] {
-  z-index: 20;
-  opacity: 0.88;
-  filter: brightness(0.92);
-  transform: translate3d(66%, 0, -240px) rotateY(-28deg) scale(0.84);
-}
-
-.museum-frame[data-pos="left-2"],
-.museum-frame[data-pos="right-2"] {
-  z-index: 5;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.museum-frame[data-pos="left-2"] {
-  transform: translate3d(-120%, 0, -480px) rotateY(36deg) scale(0.62);
-}
-
-.museum-frame[data-pos="right-2"] {
-  transform: translate3d(120%, 0, -480px) rotateY(-36deg) scale(0.62);
-}
-
-.museum-frame[data-pos="hidden"] {
-  z-index: 1;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate3d(0, 0, -560px) scale(0.5);
+  display: block;
+  margin-bottom: 6px;
 }
 
 .curator-strip {
-  width: min(920px, 100%);
-  padding: 16px 22px;
+  width: min(940px, 100%);
+  padding: 15px 22px;
   border-top: 1px solid var(--hairline-strong);
   border-bottom: 1px solid var(--hairline);
-  background: rgba(248, 246, 240, 0.82);
+  background: rgba(248, 246, 240, 0.88);
   backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
@@ -889,75 +814,67 @@ html.is-dark .cinema-grain {
 }
 
 /* -----------------------------------------------------------
- *  ACT 2: THE ARCHIVE DESK (4 TACTILE ROLLED CANVAS SCROLLS)
+ *  ACT 2: ACTUAL 3D ARCHIVE DESK + 4 ROLLED SCROLLS
  * ----------------------------------------------------------- */
+.act-hud--archive {
+  justify-content: stretch;
+  padding-top: calc(var(--header-h) + 14px);
+  padding-bottom: 68px;
+}
+
 .archive-stage {
   max-width: 1120px;
   width: 100%;
+  height: 100%;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.act-header--archive {
+  margin-bottom: 0;
+  pointer-events: none;
+}
+
+.archive-bar {
+  width: min(920px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline);
+  background: rgba(248, 246, 240, 0.88);
+  backdrop-filter: blur(12px);
   pointer-events: auto;
 }
 
-.archive-desk {
-  position: relative;
-  padding-top: 18px;
-}
-
-.archive-rolls {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(16px, 2.8vw, 38px);
-  padding: 0 clamp(14px, 3vw, 42px);
-  align-items: end;
-}
-
-.roll-card {
-  position: relative;
+.archive-preview {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-  color: var(--ink);
-  text-align: center;
-  transition: transform 0.34s var(--ease);
+  gap: 14px;
+  min-width: 0;
 }
 
-.roll-card:hover,
-.roll-card:focus-visible {
-  transform: translateY(-10px);
-  outline: none;
+.archive-preview .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.roll-peek {
-  width: 100%;
+.archive-preview__thumb {
+  width: 96px;
   aspect-ratio: 16 / 10;
-  margin-bottom: 12px;
+  overflow: hidden;
   border: 1px solid var(--hairline-strong);
-  background: var(--paper-pure);
-  padding: 5px;
-  box-shadow: 0 18px 36px rgba(17, 17, 16, 0.14);
-  overflow: hidden;
-  transition: border-color 0.25s, box-shadow 0.25s;
+  background: #ECEAE4;
+  flex-shrink: 0;
 }
 
-.roll-card:hover .roll-peek,
-.roll-card:focus-visible .roll-peek {
-  border-color: var(--ink);
-  box-shadow: 0 24px 48px rgba(17, 17, 16, 0.22);
-}
-
-.roll-peek__inner {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.roll-peek img {
+.archive-preview__thumb img {
   display: block;
   width: calc(100% + 14px);
   max-width: none;
@@ -966,277 +883,170 @@ html.is-dark .cinema-grain {
   object-position: left top;
 }
 
-/* Tactile Cylindrical Rolled Cotton Canvas Tube + Burnt-Orange Linen Ribbon */
-.roll-tube {
-  position: relative;
-  width: 92%;
-  height: 46px;
-  border-radius: 23px;
-  background: linear-gradient(
-    180deg,
-    #FBF9F4 0%,
-    #EDE9DF 38%,
-    #D6D0C4 78%,
-    #B8B1A3 100%
-  );
-  border: 1px solid rgba(17, 17, 16, 0.16);
-  box-shadow: 0 10px 18px rgba(17, 17, 16, 0.18), inset 0 2px 4px rgba(255, 255, 255, 0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.archive-preview__meta {
+  min-width: 0;
 }
 
-/* Spiral paper end-caps left & right */
-.roll-tube::before,
-.roll-tube::after {
-  content: '';
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  width: 18px;
-  border-radius: 50%;
-  background: radial-gradient(circle at center, #3A3833 0%, #3A3833 22%, #C9C3B6 24%, #EDE9DF 58%, #9F988A 100%);
-  border: 1px solid rgba(17, 17, 16, 0.22);
-}
-
-.roll-tube::before { left: -2px; }
-.roll-tube::after { right: -2px; }
-
-.roll-ribbon {
-  width: 24px;
-  height: calc(100% + 4px);
-  background: linear-gradient(180deg, #EB6325 0%, #C84308 75%, #8E2D04 100%);
-  border-left: 1px solid rgba(17, 17, 16, 0.2);
-  border-right: 1px solid rgba(17, 17, 16, 0.2);
-  box-shadow: 0 3px 6px rgba(17, 17, 16, 0.22);
-}
-
-.roll-tag {
-  margin-top: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.roll-tag__num {
-  font-size: 0.68rem;
+.archive-preview__title {
+  margin: 0;
+  font-size: 0.98rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--accent);
+  letter-spacing: -0.015em;
 }
 
-.roll-tag__name {
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.roll-tag__domain {
-  font-size: 0.72rem;
+.archive-preview__domain {
+  margin: 2px 0 0;
+  font-size: 0.74rem;
   color: var(--ink-muted);
 }
 
-/* Smoked-Oak Architectural Desk Shelf seated strictly behind the rolled canvas tubes */
-.desk-surface {
-  position: absolute;
-  left: -8px;
-  right: -8px;
-  bottom: 72px;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.desk-surface__top {
-  height: 16px;
-  background: linear-gradient(180deg, #565047 0%, #3E3A34 100%);
-  border-radius: 2px 2px 0 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-.desk-surface__edge {
-  height: 10px;
-  background: #23211E;
-}
-
-.desk-surface__shadow {
-  height: 18px;
-  margin: 0 3%;
-  background: radial-gradient(ellipse at 50% 0%, rgba(17, 17, 16, 0.24) 0%, rgba(17, 17, 16, 0) 76%);
-}
-
-/* -----------------------------------------------------------
- *  ACT 3: 6 HINGED ARCHITECTURAL STUDIO DOORS
- * ----------------------------------------------------------- */
-.doors-stage {
-  max-width: 1180px;
-  width: 100%;
-  margin: 0 auto;
-  pointer-events: auto;
-}
-
-.door-row {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.studio-door {
-  position: relative;
+.archive-pills {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.archive-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 6px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(250, 249, 245, 0.72);
+  color: var(--ink);
+  font: 600 0.76rem/1 var(--sans);
   cursor: pointer;
-  color: var(--ink);
-  text-align: center;
-  perspective: 900px;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.studio-door:focus-visible .door-frame {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+.archive-pill:hover {
+  background: var(--paper-pure);
+  border-color: var(--ink);
 }
 
-.door-transom {
-  display: flex;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 6px 8px;
-  margin-bottom: 5px;
+.archive-pill.is-active {
   background: var(--ink);
+  border-color: var(--ink);
   color: var(--paper-pure);
-  justify-content: space-between;
-  align-items: center;
 }
 
-.door-transom__num {
-  color: var(--accent-bright);
-}
-
-.door-frame {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4.2;
-  background: #1A1918;
-  padding: 6px 6px 0;
-  box-shadow: 0 18px 40px rgba(17, 17, 16, 0.16);
-  overflow: visible;
-}
-
-/* Warm backlit interior studio niche holding bespoke fine-line trade emblem */
-.door-niche {
-  position: absolute;
-  inset: 6px 6px 0;
-  background: radial-gradient(circle at 50% 35%, #FFF4EA 0%, #EFE5D8 65%, #DED3C5 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 12px;
-}
-
-.door-niche svg {
-  display: block;
-  width: 58%;
-  height: auto;
-  max-height: 58%;
-  color: var(--ink);
-}
-
-.door-niche__caption {
-  display: block;
-  font-size: 0.62rem;
+.archive-pill__num {
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-/* 3D Hinged Paneled Studio Door Leaf */
-.door-leaf {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(160deg, #F8F6F1 0%, #EBE7DE 100%);
-  border: 1px solid rgba(17, 17, 16, 0.18);
-  padding: 12% 14%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transform-origin: left center;
-  transform: rotateY(0deg);
-  transition: transform 0.62s var(--ease), box-shadow 0.62s var(--ease);
-  backface-visibility: hidden;
-}
-
-.door-leaf__panel {
-  display: block;
-  border: 1px solid rgba(17, 17, 16, 0.15);
-  background: rgba(17, 17, 16, 0.025);
-  flex: 1;
-}
-
-.door-leaf__panel--top {
-  margin-bottom: 12%;
-  flex: 1.25;
-}
-
-.door-leaf__knob {
-  position: absolute;
-  display: block;
-  right: 11%;
-  top: 52%;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--ink);
-  box-shadow: 0 2px 4px rgba(17, 17, 16, 0.25);
-  transition: background-color 0.25s;
-}
-
-.studio-door:hover .door-leaf {
-  transform: rotateY(-14deg);
-}
-
-.studio-door.is-open .door-leaf {
-  transform: rotateY(-76deg);
-  box-shadow: 10px 0 24px rgba(17, 17, 16, 0.24);
-}
-
-.studio-door.is-open .door-leaf__knob {
-  background: var(--accent-bright);
-}
-
-.door-caption {
-  display: block;
-  margin-top: 9px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.studio-door.is-open .door-caption {
   color: var(--accent);
 }
 
+.archive-pill.is-active .archive-pill__num {
+  color: var(--accent-bright);
+}
+
+/* -----------------------------------------------------------
+ *  ACT 3: SHARP 3-LEFT + 3-RIGHT PHOTOGRAPHED DOOR CORRIDOR
+ * ----------------------------------------------------------- */
+.act-hud--doors {
+  justify-content: stretch;
+  padding-top: calc(var(--header-h) + 12px);
+  padding-bottom: 68px;
+}
+
+.doors-stage {
+  max-width: 1320px;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.act-header--doors {
+  margin-bottom: 0;
+  pointer-events: none;
+}
+
+.gate-window {
+  min-height: 54vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 12px;
+  padding-left: 14%;
+  pointer-events: none;
+}
+
+.doors-bottom-stack {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.door-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.door-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(250, 249, 245, 0.88);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  font: 600 0.76rem/1 var(--sans);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.door-pill:hover {
+  background: var(--paper-pure);
+  border-color: var(--ink);
+}
+
+.door-pill.is-open {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper-pure);
+}
+
+.door-pill__num {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.door-pill.is-open .door-pill__num {
+  color: var(--accent-bright);
+}
+
 .door-detail {
-  padding: 18px 26px;
+  width: 100%;
+  padding: 12px 22px;
   border-top: 1px solid var(--hairline-strong);
   border-bottom: 1px solid var(--hairline);
-  background: rgba(248, 246, 240, 0.88);
+  background: rgba(248, 246, 240, 0.92);
   backdrop-filter: blur(12px);
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr) minmax(0, 1.1fr);
-  gap: 12px 28px;
+  gap: 8px 26px;
   align-items: center;
+  pointer-events: auto;
 }
 
 .door-detail__title {
@@ -1322,6 +1132,7 @@ html.is-dark .cinema-grain {
   justify-content: center;
   align-items: flex-end;
   padding-right: max(36px, 6vw);
+  padding-bottom: 84px;
 }
 
 .contact-layout {
@@ -1330,7 +1141,7 @@ html.is-dark .cinema-grain {
 }
 
 .contact-panel {
-  padding: 26px 28px 20px;
+  padding: 20px 26px 16px;
   border: 1px solid var(--dark-hairline);
   border-radius: 10px;
   background: rgba(15, 15, 14, 0.82);
@@ -1683,33 +1494,39 @@ html.is-dark .cinema-grain {
     padding-bottom: 64px;
   }
 
-  .gate-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .foyer-plate {
+    top: calc(var(--header-h) + 6px);
+    padding: 5px 12px;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
   }
 
-  .welcome-figure {
-    width: 170px;
-    margin: 0 auto -12px;
-    justify-self: center;
+  .gate-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .foyer-stage-window {
+    min-height: 36vh;
+    padding-bottom: 4px;
   }
 
   .gate-copy {
     padding: 16px 18px 18px;
-    background: rgba(248, 246, 240, 0.88);
+    background: rgba(248, 246, 240, 0.90);
     border: 1px solid var(--hairline);
     border-radius: 10px;
     backdrop-filter: blur(12px);
   }
 
   .gate-title {
-    font-size: 1.58rem;
+    font-size: 1.54rem;
     margin-bottom: 8px;
   }
 
   .gate-lead {
-    font-size: 0.83rem;
-    margin-bottom: 14px;
+    font-size: 0.82rem;
+    margin-bottom: 12px;
   }
 
   .gate-footnote {
@@ -1717,25 +1534,12 @@ html.is-dark .cinema-grain {
   }
 
   /* Act 1 Mobile */
-  .frames-viewport {
-    height: 240px;
+  .act-hud--gallery {
+    justify-content: stretch;
   }
 
-  .museum-frame {
-    width: 88vw;
-    padding: 8px;
-  }
-
-  .museum-frame__mat {
-    padding: 7px;
-  }
-
-  .museum-frame[data-pos="left-1"],
-  .museum-frame[data-pos="right-1"],
-  .museum-frame[data-pos="left-2"],
-  .museum-frame[data-pos="right-2"] {
-    opacity: 0;
-    pointer-events: none;
+  .gallery-top-caption .stage-cue {
+    display: none;
   }
 
   .curator-strip {
@@ -1756,71 +1560,67 @@ html.is-dark .cinema-grain {
   }
 
   /* Act 2 Mobile */
+  .act-hud--archive {
+    justify-content: stretch;
+  }
+
   .act-header--center {
-    margin-bottom: 16px;
+    margin-bottom: 6px;
   }
 
   .act-title {
-    font-size: 1.5rem;
+    font-size: 1.44rem;
   }
 
   .act-subtitle {
-    font-size: 0.8rem;
-  }
-
-  .archive-rolls {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    padding: 0;
-  }
-
-  .roll-tube {
-    height: 32px;
-  }
-
-  .roll-tag {
-    margin-top: 8px;
-  }
-
-  .desk-surface {
     display: none;
+  }
+
+  .archive-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .archive-preview__thumb {
+    width: 72px;
+  }
+
+  .archive-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .archive-pill {
+    padding: 7px 9px;
+    font-size: 0.72rem;
   }
 
   /* Act 3 Mobile */
-  .door-row {
+  .act-hud--doors {
+    justify-content: stretch;
+  }
+
+  .door-pills {
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px 8px;
-    margin-bottom: 12px;
+    width: 100%;
+    gap: 5px;
   }
 
-  .door-frame {
-    aspect-ratio: 3 / 3.7;
-  }
-
-  .door-transom {
-    font-size: 0.54rem;
-    padding: 4px 5px;
-    margin-bottom: 3px;
-  }
-
-  .door-niche {
-    padding: 8px;
-    gap: 4px;
-  }
-
-  .door-niche__caption {
-    display: none;
-  }
-
-  .door-caption {
-    font-size: 0.65rem;
-    margin-top: 4px;
+  .door-pill {
+    justify-content: center;
+    padding: 7px 6px;
+    font-size: 0.66rem;
+    border-radius: 6px;
   }
 
   .door-detail {
     grid-template-columns: 1fr;
     padding: 12px 14px;
-    gap: 6px;
+    gap: 5px;
   }
 
   .door-detail__list {

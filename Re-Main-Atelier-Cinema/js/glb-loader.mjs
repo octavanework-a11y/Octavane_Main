@@ -85,11 +85,11 @@ function resolvePaletteMaterial(gltfMat, palette) {
 
 /**
  * Lightweight zero-dependency offline glTF 2.0 binary (.glb) loader.
- * Maps Sculta-exported watertight solids directly into Three.js cel-shaded
- * toon materials with crisp architectural ink edge outlines.
+ * Maps Sculta-exported watertight solids directly into Three.js studio PBR
+ * materials with clean smooth edges by default (no wireframe line segments).
  */
 export async function loadScultaGLB(url, palette, options = {}) {
-  const { edgeThreshold = 26, showEdges = true, preservePivot = false } = options;
+  const { edgeThreshold = 26, showEdges = false, preservePivot = false, castShadow = true, receiveShadow = true } = options;
 
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Failed to fetch GLB ${url}: ${res.status}`);
@@ -158,8 +158,8 @@ export async function loadScultaGLB(url, palette, options = {}) {
       const gltfMat = prim.material !== undefined ? gltf.materials?.[prim.material] : null;
       const mat = resolvePaletteMaterial(gltfMat, palette);
       const mesh = new THREE.Mesh(geo, mat);
-      mesh.castShadow = false;
-      mesh.receiveShadow = false;
+      mesh.castShadow = castShadow;
+      mesh.receiveShadow = receiveShadow;
 
       if (showEdges && palette.edge) {
         const edgesGeo = new THREE.EdgesGeometry(geo, edgeThreshold);

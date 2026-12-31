@@ -117,6 +117,8 @@ export function initCinemaEngine({ callbacks }) {
       }
     }
 
+    callbacks.onFrame?.({ u: currentU, actId: activeActId, plateIdx: activePlateIdx, pointer });
+
     /* Drive GPU-composited cross-dissolve & subtle dolly zoom across all 6 photos */
     const weights = computeWeights(currentU);
     const px = reduced ? 0 : -pointer.sx * 12;
@@ -134,14 +136,14 @@ export function initCinemaEngine({ callbacks }) {
       let scale = 1.03;
       if (!reduced) {
         if (key === 'gate') {
-          /* Dolly smoothly straight through the parted iron gates */
-          scale = 1.02 + smoothstep(0.0, 0.17, currentU) * 0.34;
+          /* Gentle luminous foyer entrance establishing view flowing straight into the hall */
+          scale = 1.01 + smoothstep(0.0, 0.17, currentU) * 0.10;
         } else if (key === 'gallery') {
-          scale = 1.02 + smoothstep(0.12, 0.46, currentU) * 0.16;
+          scale = 1.04 + smoothstep(0.12, 0.46, currentU) * 0.14;
         } else if (key === 'archive') {
           scale = 1.24 + smoothstep(0.42, 0.58, currentU) * 0.08;
         } else if (key === 'doors') {
-          scale = 1.04 + smoothstep(0.56, 0.78, currentU) * 0.10;
+          scale = 1.02 + smoothstep(0.56, 0.78, currentU) * 0.08;
         } else if (key === 'master') {
           scale = 1.02 + smoothstep(0.76, 0.89, currentU) * 0.07;
         } else if (key === 'contact') {
