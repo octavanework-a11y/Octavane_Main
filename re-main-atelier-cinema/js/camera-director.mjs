@@ -477,11 +477,11 @@ export async function initGalleryCinema({ projects, callbacks }) {
       camera.lookAt(0, 1.24, 0);
 
       const darkMix = smoothstep(0.865, 0.915, currentU);
-      const cX = THREE.MathUtils.lerp(isPortrait ? 0.92 : 2.78, isPortrait ? -0.78 : -0.52, darkMix);
-      const cY = THREE.MathUtils.lerp(isPortrait ? 0.52 : -0.52, isPortrait ? 0.86 : -0.56, darkMix);
-      const cZ = THREE.MathUtils.lerp(isPortrait ? -0.4 : 0.42, isPortrait ? -0.45 : 0.55, darkMix);
-      const cScale = THREE.MathUtils.lerp(isPortrait ? 0.42 : 0.54, isPortrait ? 0.40 : 0.60, darkMix);
-      const cYaw = THREE.MathUtils.lerp(-0.46, -0.34, darkMix);
+      const cX = THREE.MathUtils.lerp(isPortrait ? 0.72 : -0.18, isPortrait ? -0.74 : -0.52, darkMix);
+      const cY = THREE.MathUtils.lerp(isPortrait ? 0.45 : -0.58, isPortrait ? 0.78 : -0.68, darkMix);
+      const cZ = THREE.MathUtils.lerp(isPortrait ? -0.35 : 0.42, isPortrait ? -0.45 : 0.48, darkMix);
+      const cScale = THREE.MathUtils.lerp(isPortrait ? 0.44 : 0.68, isPortrait ? 0.42 : 0.86, darkMix);
+      const cYaw = THREE.MathUtils.lerp(0.24, -0.34, darkMix);
 
       rig.root.position.set(cX, cY, cZ);
       rig.root.scale.setScalar(cScale);
