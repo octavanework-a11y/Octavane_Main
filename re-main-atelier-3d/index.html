@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F7F6F2">
+  <title>Octavane · The 3D Painter Atelier</title>
+  <meta name="description" content="Meet the Octavane painter. A two-person web engineering studio co-founded by Naman Jain and Soham Pandit, walked through in 3D from framed full-color canvases to six lineage hats and a blank commission canvas.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Octavane · The 3D Painter Atelier">
+  <meta property="og:description" content="Custom websites, white-label studio engineering, web applications, AI workflows, and digital menus presented by Octavane's 3D painter.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/bodoni-moda-italic.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('js-ready');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Persistent Full-Viewport 3D Painter Canvas -->
+  <canvas id="atelier-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#home" aria-label="Octavane home">
+        <svg class="brand__mark" viewBox="0 0 80 80" width="22" height="22" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M38 3H28Q25 3 22 6L5 23Q2 26 2 30V50Q2 54 5 57L22 74Q25 77 28 77H38V63L19 45Q15 40 19 35L38 17Z"/>
+          <path class="brand__accent" fill="#E04F10" d="M42 3H52Q55 3 58 6L75 23Q78 26 78 30V50Q78 54 75 57L58 74Q55 77 52 77H42V63L61 45Q65 40 61 35L42 17Z"/>
+        </svg>
+        <span class="brand__wordmark">octavane</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work">Gallery</a>
+        <a href="#services">Lineage</a>
+        <a href="#studio">Studio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="#work"><span>Gallery</span><span class="mobile-nav__idx" aria-hidden="true">01</span></a>
+      <a href="#services"><span>Lineage</span><span class="mobile-nav__idx" aria-hidden="true">02</span></a>
+      <a href="#studio"><span>Studio</span><span class="mobile-nav__idx" aria-hidden="true">03</span></a>
+      <a href="#contact"><span>Contact</span><span class="mobile-nav__idx" aria-hidden="true">04</span></a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero: Meet the 3D Painter at His Easel -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero__meta">
+          <span>Web engineering studio</span>
+          <span>Naman Jain &amp; Soham Pandit</span>
+        </div>
+
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <h1 class="hero__title" id="hero-heading">
+              Custom web engineering for branding studios and <em class="serif-accent">select</em> clients.
+            </h1>
+
+            <p class="hero__lead">
+              Octavane is a two-person web engineering studio co-founded by Naman Jain and Soham Pandit. We keep our own walls crisp black and white so the websites we paint carry all the color.
+            </p>
+
+            <dl class="hero__facts">
+              <div>
+                <dt>Model</dt>
+                <dd>White-label &amp; overflow engineering, select direct builds</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>Editorial brand sites, custom frontends, web applications</dd>
+              </div>
+            </dl>
+
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#work">Walk the gallery <span aria-hidden="true">↓</span></a>
+              <a class="btn btn--quiet" href="#contact">Commission a build <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <figure class="hero-stage">
+            <div
+              class="painter-slot painter-slot--hero"
+              data-painter-scene="hero"
+              role="img"
+              aria-label="Interactive 3D cartoony painter figurine wearing a beret and spectacles, standing beside a blank framed canvas on a wooden easel. Click to wave."
+              title="Click the painter to say hello"
+            >
+              <span class="painter-slot__fallback">3D Painter at the Easel</span>
+            </div>
+            <figcaption class="hero-stage__caption">
+              <span class="hero-stage__quote">
+                &ldquo;Want to see what I&rsquo;ve <em class="serif-accent">drawn</em>?&rdquo;
+              </span>
+              <a class="hero-stage__cue" href="#work">
+                Step into the gallery <span aria-hidden="true">↓</span>
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work: Museum Gallery Walkthrough + Printed Archive -->
+    <section class="section gallery-section" id="work" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">01 / The gallery</p>
+          <div class="section-head__grid">
+            <h2 class="section-title" id="gallery-heading">Six canvases in full <em class="serif-accent">color.</em></h2>
+            <p class="section-note">
+              Every shipped client site and self-initiated studio study hangs uncropped inside the monochrome room, labelled plainly so you know what runs in production and what is a concept.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-carousel" id="gallery-carousel" role="region" aria-roledescription="carousel" aria-label="Selected Octavane canvases">
+        <div class="container">
+          <!-- Curator Guide Strip: 3D Painter Alcove + Live Speech Placard + Controls -->
+          <div class="gallery-toolbar">
+            <div class="gallery-curator">
+              <div
+                class="painter-slot painter-slot--gallery"
+                data-painter-scene="gallery"
+                aria-hidden="true"
+                title="Click to wave"
+              ></div>
+              <div class="curator-bubble">
+                <p class="curator-bubble__meta">
+                  <span class="gallery-readout__count" id="gallery-count">Plate 01 / 06</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="gallery-readout__name" id="gallery-current-name">Odd Assembly</span>
+                </p>
+                <p class="curator-bubble__note" id="gallery-painter-note">
+                  &ldquo;Swiss display type pressed right against warm cold-brew glass.&rdquo;
+                </p>
+              </div>
+            </div>
+
+            <div class="gallery-controls">
+              <button class="gallery-btn" type="button" data-direction="previous" aria-label="Previous plate" disabled>
+                <span aria-hidden="true">←</span>
+                <span>Previous</span>
+              </button>
+              <button class="gallery-btn" type="button" data-direction="next" aria-label="Next plate">
+                <span>Next</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-wall">
+          <div class="gallery-rail" aria-hidden="true"></div>
+
+          <div class="gallery-track" id="gallery-track" tabindex="0" role="group" aria-label="Gallery plates">
+            <!-- Plate 01: Odd Assembly -->
+            <article class="gallery-plate" role="group" aria-roledescription="slide" aria-label="1 of 6" data-plate-id="odd" data-plate-name="Odd Assembly" data-painter-note="Swiss display type pressed right against warm cold-brew glass.">
+              <div class="canvas-hanger" aria-hidden="true">
+                <span class="canvas-wire canvas-wire--left"></span>
+                <span class="canvas-wire canvas-wire--right"></span>
+              </div>
+              <figure class="canvas-frame">
+                <div class="canvas-mat">
+                  <div class="canvas-aperture">
+                    <img
+                      src="assets/odd.png"
+                      alt="Odd Assembly concept website showing bold white typography overlaid on cold brew coffee bottles."
+                      width="1707"
+                      height="960"
+                      fetchpriority="high"
+                    >
+                  </div>
+                </div>
+                <figcaption class="museum-placard">
+                  <div class="museum-placard__meta">
+                    <span class="placard-idx">Plate 01</span>
+                    <span class="placard-tag">Creative agency · Concept demo</span>
+                  </div>
+                  <div class="museum-placard__body">
+                    <div>
+                      <h3 class="placard-title">Odd Assembly</h3>
+                      <p class="placard-summary">Self-initiated agency showcase pairing Swiss-inspired display typography with warm packaging photography.</p>
+                    </div>
+                    <div class="placard-actions">
+                      <button class="text-btn" type="button" data-open-project="odd" aria-haspopup="dialog" aria-controls="project-dialog">
+                        Project notes
+                      </button>
+                      <a class="text-link" href="https://oddassembly.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Odd Assembly live site">
+                        Live site <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </figcaption>
+              </figure>
+            </article>
+
+            <!-- Plate 02: Katori Kitchen -->
+            <article class="gallery-plate" role="group" aria-roledescription="slide" aria-label="2 of 6" data-plate-id="katori" data-plate-name="Katori Kitchen" data-painter-note="Deep burgundy hospitality study with a live table-ordering preview.">
+              <div class="canvas-hanger" aria-hidden="true">
+                <span class="canvas-wire canvas-wire--left"></span>
+                <span class="canvas-wire canvas-wire--right"></span>
+              </div>
+              <figure class="canvas-frame">
+                <div class="canvas-mat">
+                  <div class="canvas-aperture">
+                    <img
+                      src="assets/katori.png"
+                      alt="Katori Kitchen demo website displaying an editorial serif wordmark over warm photography of shared Indian dishes."
+                      width="1707"
+                      height="960"
+                    >
+                  </div>
+                </div>
+                <figcaption class="museum-placard">
+                  <div class="museum-placard__meta">
+                    <span class="placard-idx">Plate 02</span>
+                    <span class="placard-tag">Restaurant · Interactive demo</span>
+                  </div>
+                  <div class="museum-placard__body">
+                    <div>
+                      <h3 class="placard-title">Katori Kitchen</h3>
+                      <p class="placard-summary">Hospitality concept combining high-contrast serif display type with a working table-ordering preview.</p>
+                    </div>
+                    <div class="placard-actions">
+                      <button class="text-btn" type="button" data-open-project="katori" aria-haspopup="dialog" aria-controls="project-dialog">
+                        Project notes
+                      </button>
+                      <a class="text-link" href="https://katorikitchen.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Katori Kitchen live site">
+                        Live site <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </figcaption>
+              </figure>
+            </article>
+
+            <!-- Plate 03: Luxe Interiors -->
+            <article class="gallery-plate" role="group" aria-roledescription="slide" aria-label="3 of 6" data-plate-id="luxe" data-plate-name="Luxe Interiors" data-painter-note="Quiet architectural pacing where rooms and daylight do the talking.">
+              <div class="canvas-hanger" aria-hidden="true">
+                <span class="canvas-wire canvas-wire--left"></span>
+                <span class="canvas-wire canvas-wire--right"></span>
+              </div>
+              <figure class="canvas-frame">
+                <div class="canvas-mat">
+                  <div class="canvas-aperture">
+                    <img
+                      src="assets/luxe.png"
+                      alt="Luxe Interiors website homepage featuring calm residential interior photography and refined serif typography."
+                      width="1707"
+                      height="960"
+                      loading="lazy"
+                    >
+                  </div>
+                </div>
+                <figcaption class="museum-placard">
+                  <div class="museum-placard__meta">
+                    <span class="placard-idx">Plate 03</span>
+                    <span class="placard-tag">Interior design · Published showcase</span>
+                  </div>
+                  <div class="museum-placard__body">
+                    <div>
+                      <h3 class="placard-title">Luxe Interiors</h3>
+                      <p class="placard-summary">Image-led interior design showcase presenting residential and commercial spaces with quiet pacing.</p>
+                    </div>
+                    <div class="placard-actions">
+                      <button class="text-btn" type="button" data-open-project="luxe" aria-haspopup="dialog" aria-controls="project-dialog">
+                        Project notes
+                      </button>
+                      <a class="text-link" href="https://luxeinteriorsdesign.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Luxe Interiors live site">
+                        Live site <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </figcaption>
+              </figure>
+            </article>
+
+            <!-- Plate 04: V'YU Industries -->
+            <article class="gallery-plate" role="group" aria-roledescription="slide" aria-label="4 of 6" data-plate-id="vyu" data-plate-name="V&rsquo;YU Industries" data-painter-note="Straightforward industrial craft built around copper winding wire.">
+              <div class="canvas-hanger" aria-hidden="true">
+                <span class="canvas-wire canvas-wire--left"></span>
+                <span class="canvas-wire canvas-wire--right"></span>
+              </div>
+              <figure class="canvas-frame">
+                <div class="canvas-mat">
+                  <div class="canvas-aperture">
+                    <img
+                      src="assets/vyu.png"
+                      alt="V&rsquo;YU Industries website homepage showing close-up copper winding wire photography beside structured typography."
+                      width="1707"
+                      height="960"
+                      loading="lazy"
+                    >
+                  </div>
+                </div>
+                <figcaption class="museum-placard">
+                  <div class="museum-placard__meta">
+                    <span class="placard-idx">Plate 04</span>
+                    <span class="placard-tag">Manufacturing · Business website</span>
+                  </div>
+                  <div class="museum-placard__body">
+                    <div>
+                      <h3 class="placard-title">V&rsquo;YU Industries</h3>
+                      <p class="placard-summary">Product-led industrial website introducing copper winding-wire manufacturing with direct business enquiry paths.</p>
+                    </div>
+                    <div class="placard-actions">
+                      <button class="text-btn" type="button" data-open-project="vyu" aria-haspopup="dialog" aria-controls="project-dialog">
+                        Project notes
+                      </button>
+                      <a class="text-link" href="https://v-yu-industriespvt.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit V&rsquo;YU Industries live site">
+                        Live site <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </figcaption>
+              </figure>
+            </article>
+
+            <!-- Plate 05: Mira Roams -->
+            <article class="gallery-plate" role="group" aria-roledescription="slide" aria-label="5 of 6" data-plate-id="mira" data-plate-name="Mira Roams" data-painter-note="Warm travel journal framing built for stories that breathe.">
+              <div class="canvas-hanger" aria-hidden="true">
+                <span class="canvas-wire canvas-wire--left"></span>
+                <span class="canvas-wire canvas-wire--right"></span>
+              </div>
+              <figure class="canvas-frame">
+                <div class="canvas-mat">
+                  <div class="canvas-aperture">
+                    <img
+                      src="assets/mira.png"
+                      alt="Mira Roams portfolio demo showing warm cream editorial layout with a framed travel photograph."
+                      width="1707"
+                      height="960"
+                      loading="lazy"
+                    >
+                  </div>
+                </div>
+                <figcaption class="museum-placard">
+                  <div class="museum-placard__meta">
+                    <span class="placard-idx">Plate 05</span>
+                    <span class="placard-tag">Creator portfolio · Portfolio demo</span>
+                  </div>
+                  <div class="museum-placard__body">
+                    <div>
+                      <h3 class="placard-title">Mira Roams</h3>
+                      <p class="placard-summary">Warm editorial portfolio concept for a food and travel creator focused on calm visual storytelling.</p>
+                    </div>
+                    <div class="placard-actions">
+                      <button class="text-btn" type="button" data-open-project="mira" aria-haspopup="dialog" aria-controls="project-dialog">
+                        Project notes
+                      </button>
+                      <a class="text-link" href="https://miraromes.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Mira Roams live site">
+                        Live site <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </figcaption>
+              </figure>
+            </article>
+
+            <!-- Plate 06: Everyday Tracker -->
+            <article class="gallery-plate" role="group" aria-roledescription="slide" aria-label="6 of 6" data-plate-id="everyday" data-plate-name="Everyday Tracker" data-painter-note="My cousin Tinkerer helped wire up this everyday workspace app.">
+              <div class="canvas-hanger" aria-hidden="true">
+                <span class="canvas-wire canvas-wire--left"></span>
+                <span class="canvas-wire canvas-wire--right"></span>
+              </div>
+              <figure class="canvas-frame">
+                <div class="canvas-mat">
+                  <div class="canvas-aperture">
+                    <img
+                      src="assets/everyday.png"
+                      alt="Everyday Tracker web application landing page displaying workspace overview and account entry."
+                      width="1707"
+                      height="960"
+                      loading="lazy"
+                    >
+                  </div>
+                </div>
+                <figcaption class="museum-placard">
+                  <div class="museum-placard__meta">
+                    <span class="placard-idx">Plate 06</span>
+                    <span class="placard-tag">Product · Web application</span>
+                  </div>
+                  <div class="museum-placard__body">
+                    <div>
+                      <h3 class="placard-title">Everyday Tracker</h3>
+                      <p class="placard-summary">Workspace web application pairing a focused public product introduction with structured account entry.</p>
+                    </div>
+                    <div class="placard-actions">
+                      <button class="text-btn" type="button" data-open-project="everyday" aria-haspopup="dialog" aria-controls="project-dialog">
+                        Project notes
+                      </button>
+                      <a class="text-link" href="https://everydaytracker.co.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit Everyday Tracker live site">
+                        Live site <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </figcaption>
+              </figure>
+            </article>
+          </div>
+        </div>
+
+        <p class="visually-hidden" id="gallery-status" role="status" aria-live="polite"></p>
+
+        <div class="container">
+          <nav class="gallery-markers" aria-label="Choose a gallery plate">
+            <button class="gallery-marker" type="button" data-plate-index="0" aria-current="true" aria-label="Go to plate 1: Odd Assembly">
+              <span class="gallery-marker__dot" aria-hidden="true"></span>
+              <span class="gallery-marker__num">01</span>
+              <span class="gallery-marker__label">Odd Assembly</span>
+            </button>
+            <button class="gallery-marker" type="button" data-plate-index="1" aria-label="Go to plate 2: Katori Kitchen">
+              <span class="gallery-marker__dot" aria-hidden="true"></span>
+              <span class="gallery-marker__num">02</span>
+              <span class="gallery-marker__label">Katori Kitchen</span>
+            </button>
+            <button class="gallery-marker" type="button" data-plate-index="2" aria-label="Go to plate 3: Luxe Interiors">
+              <span class="gallery-marker__dot" aria-hidden="true"></span>
+              <span class="gallery-marker__num">03</span>
+              <span class="gallery-marker__label">Luxe Interiors</span>
+            </button>
+            <button class="gallery-marker" type="button" data-plate-index="3" aria-label="Go to plate 4: V&rsquo;YU Industries">
+              <span class="gallery-marker__dot" aria-hidden="true"></span>
+              <span class="gallery-marker__num">04</span>
+              <span class="gallery-marker__label">V&rsquo;YU Industries</span>
+            </button>
+            <button class="gallery-marker" type="button" data-plate-index="4" aria-label="Go to plate 5: Mira Roams">
+              <span class="gallery-marker__dot" aria-hidden="true"></span>
+              <span class="gallery-marker__num">05</span>
+              <span class="gallery-marker__label">Mira Roams</span>
+            </button>
+            <button class="gallery-marker" type="button" data-plate-index="5" aria-label="Go to plate 6: Everyday Tracker">
+              <span class="gallery-marker__dot" aria-hidden="true"></span>
+              <span class="gallery-marker__num">06</span>
+              <span class="gallery-marker__label">Everyday Tracker</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Quiet Printed Gallery Archive Index -->
+      <div class="container">
+        <div class="work-index" data-reveal>
+          <div class="work-index__head">
+            <h3 class="work-index__heading">Gallery archive</h3>
+            <p class="work-index__sub">Four additional production client websites built for local service operators.</p>
+          </div>
+
+          <ul class="index-list">
+            <li class="index-row">
+              <span class="index-row__num">07</span>
+              <span class="index-row__name">Linkway Broadband</span>
+              <span class="index-row__meta">Telecom · Client website</span>
+              <span class="index-row__domain">linkway.co.in</span>
+              <span class="index-row__actions">
+                <button class="text-btn" type="button" data-open-project="linkway" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Project notes for Linkway Broadband">Notes</button>
+                <a class="text-link" href="https://linkway.co.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit Linkway Broadband live site">Visit <span aria-hidden="true">↗</span></a>
+              </span>
+            </li>
+            <li class="index-row">
+              <span class="index-row__num">08</span>
+              <span class="index-row__name">Prathamesh Broadband</span>
+              <span class="index-row__meta">Telecom · Client website</span>
+              <span class="index-row__domain">prathameshbroadband.in</span>
+              <span class="index-row__actions">
+                <button class="text-btn" type="button" data-open-project="prathamesh" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Project notes for Prathamesh Broadband">Notes</button>
+                <a class="text-link" href="https://prathameshbroadband.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit Prathamesh Broadband live site">Visit <span aria-hidden="true">↗</span></a>
+              </span>
+            </li>
+            <li class="index-row">
+              <span class="index-row__num">09</span>
+              <span class="index-row__name">WC Broadband</span>
+              <span class="index-row__meta">Telecom · Client website</span>
+              <span class="index-row__domain">wcbroadband.in</span>
+              <span class="index-row__actions">
+                <button class="text-btn" type="button" data-open-project="wc" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Project notes for WC Broadband">Notes</button>
+                <a class="text-link" href="https://wcbroadband.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit WC Broadband live site">Visit <span aria-hidden="true">↗</span></a>
+              </span>
+            </li>
+            <li class="index-row">
+              <span class="index-row__num">10</span>
+              <span class="index-row__name">Faiz Dental Clinic</span>
+              <span class="index-row__meta">Healthcare · Client website</span>
+              <span class="index-row__domain">faizdentalclinic.vercel.app</span>
+              <span class="index-row__actions">
+                <button class="text-btn" type="button" data-open-project="faiz" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="Project notes for Faiz Dental Clinic">Notes</button>
+                <a class="text-link" href="https://faizdentalclinic.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Faiz Dental Clinic live site">Visit <span aria-hidden="true">↗</span></a>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Atelier Lineage: Six Different Hats (Merwan Bakery Story Homage) -->
+    <section class="section services-section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">02 / The atelier lineage</p>
+          <div class="section-head__grid">
+            <h2 class="section-title" id="services-heading">One craft, six <em class="serif-accent">different hats.</em></h2>
+            <p class="section-note">
+              Like an old bakery wall tracing one family across different trades, our painter swaps hats and tools for every Octavane service. Spin him around, meet the cousins, and see how we build.
+            </p>
+          </div>
+        </div>
+
+        <div class="lineage-atelier" data-reveal>
+          <!-- Interactive 3D Character Stage -->
+          <div class="lineage-stage" id="lineage-panel" role="tabpanel" aria-labelledby="lineage-tab-painter">
+            <div class="lineage-stage__alcove">
+              <div
+                class="painter-slot painter-slot--services"
+                data-painter-scene="services"
+                role="img"
+                aria-label="Interactive 3D character wearing the active service hat. Drag horizontally to turn 360 degrees or click to wave."
+                title="Drag to spin · Click to wave"
+              >
+                <span class="painter-slot__fallback">Interactive 3D Lineage Figurine</span>
+              </div>
+              <span class="lineage-stage__hint" aria-hidden="true">Drag to turn 360° · Click to wave</span>
+            </div>
+
+            <div class="lineage-stage__copy" id="lineage-stage-copy">
+              <p class="lineage-stage__badge" id="lineage-badge">01 · The Painter · French Beret</p>
+              <h3 class="lineage-stage__title" id="lineage-title">Custom Brand &amp; Editorial Websites</h3>
+              <p class="lineage-stage__kin" id="lineage-kin">Brush &amp; Palette · Direct builds and studio handoffs</p>
+              <p class="lineage-stage__desc" id="lineage-desc">
+                Distinctive websites for businesses, brands, and creators designed to hold attention without page-builder weight. Built with semantic HTML, disciplined grids, and typography tuned for desktop and mobile.
+              </p>
+              <ul class="lineage-stage__list" id="lineage-list">
+                <li>Brand, showcase, and portfolio websites with crisp pacing</li>
+                <li>Faithful type hierarchy, optical spacing, and restrained motion</li>
+                <li>Static-first delivery ready for clean handover</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Six-Hat Lineage Selector Rack -->
+          <div class="lineage-rack" role="tablist" aria-label="Octavane lineage hats and services">
+            <button
+              class="lineage-tab"
+              type="button"
+              role="tab"
+              id="lineage-tab-painter"
+              aria-selected="true"
+              aria-controls="lineage-panel"
+              data-persona="painter"
+              tabindex="0"
+            >
+              <span class="lineage-tab__num">01</span>
+              <span class="lineage-tab__name">The Painter</span>
+              <span class="lineage-tab__service">Custom Brand Websites</span>
+              <span class="lineage-tab__hat">Beret · Brush &amp; Palette</span>
+            </button>
+
+            <button
+              class="lineage-tab"
+              type="button"
+              role="tab"
+              id="lineage-tab-draftsman"
+              aria-selected="false"
+              aria-controls="lineage-panel"
+              data-persona="draftsman"
+              tabindex="-1"
+            >
+              <span class="lineage-tab__num">02</span>
+              <span class="lineage-tab__name">The Twin Draftsman</span>
+              <span class="lineage-tab__service">White-Label Engineering</span>
+              <span class="lineage-tab__hat">Visor · Compass &amp; T-Square</span>
+            </button>
+
+            <button
+              class="lineage-tab"
+              type="button"
+              role="tab"
+              id="lineage-tab-tinkerer"
+              aria-selected="false"
+              aria-controls="lineage-panel"
+              data-persona="tinkerer"
+              tabindex="-1"
+            >
+              <span class="lineage-tab__num">03</span>
+              <span class="lineage-tab__name">The Cousin Tinkerer</span>
+              <span class="lineage-tab__service">Web Apps &amp; Tools</span>
+              <span class="lineage-tab__hat">Loupe · Spinning Gears</span>
+            </button>
+
+            <button
+              class="lineage-tab"
+              type="button"
+              role="tab"
+              id="lineage-tab-alchemist"
+              aria-selected="false"
+              aria-controls="lineage-panel"
+              data-persona="alchemist"
+              tabindex="-1"
+            >
+              <span class="lineage-tab__num">04</span>
+              <span class="lineage-tab__name">The Sibling Automator</span>
+              <span class="lineage-tab__service">AI &amp; Workflow Automation</span>
+              <span class="lineage-tab__hat">Antenna Cap · Node Cluster</span>
+            </button>
+
+            <button
+              class="lineage-tab"
+              type="button"
+              role="tab"
+              id="lineage-tab-maitre"
+              aria-selected="false"
+              aria-controls="lineage-panel"
+              data-persona="maitre"
+              tabindex="-1"
+            >
+              <span class="lineage-tab__num">05</span>
+              <span class="lineage-tab__name">The Family Ma&icirc;tre d&rsquo;</span>
+              <span class="lineage-tab__service">Digital Menus &amp; Ordering</span>
+              <span class="lineage-tab__hat">Chef&rsquo;s Toque · Service Cloche</span>
+            </button>
+
+            <button
+              class="lineage-tab"
+              type="button"
+              role="tab"
+              id="lineage-tab-pressman"
+              aria-selected="false"
+              aria-controls="lineage-panel"
+              data-persona="pressman"
+              tabindex="-1"
+            >
+              <span class="lineage-tab__num">06</span>
+              <span class="lineage-tab__name">The Uncle Pressman</span>
+              <span class="lineage-tab__service">Site Care &amp; Performance</span>
+              <span class="lineage-tab__hat">Press Cap · Magnifier &amp; Proof</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tracks" data-reveal>
+          <article class="track">
+            <span class="track__num">Track 01</span>
+            <h3 class="track__title">White-label &amp; overflow engineering</h3>
+            <p class="track__body">
+              Built for branding, packaging, and creative studios that need dependable frontend engineering behind their client work. We work quietly under your studio name or alongside your design lead, keeping every pixel honest to the grid.
+            </p>
+            <ul class="track__list">
+              <li>Figma-to-production code without loosening the visual system</li>
+              <li>Responsive QA across desktop, tablet, and mobile breakpoints</li>
+              <li>Direct peer-to-peer collaboration with zero account layers</li>
+            </ul>
+          </article>
+
+          <article class="track">
+            <span class="track__num">Track 02</span>
+            <h3 class="track__title">Select direct client builds</h3>
+            <p class="track__body">
+              For founders and businesses commissioning a custom website, digital menu, automation flow, or focused web application directly. You speak with the two engineers writing the markup, styling, and interaction logic from sketch to launch.
+            </p>
+            <ul class="track__list">
+              <li>Custom editorial, showcase, and business websites</li>
+              <li>Focused dashboards, digital catalogues, and ordering previews</li>
+              <li>Post-launch updates, speed tuning, and steady iteration</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio -->
+    <section class="section studio-section" id="studio" aria-labelledby="studio-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">03 / The studio</p>
+          <h2 class="section-title" id="studio-heading">Two engineers. Direct communication.</h2>
+        </div>
+
+        <div class="studio-grid" data-reveal>
+          <div class="studio-prose">
+            <p>
+              Octavane is deliberately small. Naman Jain and Soham Pandit handle every conversation, architectural decision, and line of frontend code together.
+            </p>
+            <p>
+              When a studio hands over a brand system or a Figma file, nothing is filtered through account managers or diluted by junior handoffs. We care about optical alignment, honest copy, fast load times, and code another engineer will enjoy reading six months later.
+            </p>
+          </div>
+
+          <div class="studio-side">
+            <dl class="studio-facts">
+              <div>
+                <dt>Founders</dt>
+                <dd>Naman Jain &amp; Soham Pandit</dd>
+              </div>
+              <div>
+                <dt>Delivery</dt>
+                <dd>Custom-coded frontends, static-first architecture, clean handover</dd>
+              </div>
+              <div>
+                <dt>Craft bar</dt>
+                <dd>Editorial typography, responsive restraint, accessible defaults</dd>
+              </div>
+              <div>
+                <dt>Availability</dt>
+                <dd>Booking studio partnerships and select builds for Q1</dd>
+              </div>
+            </dl>
+
+            <div class="studio-alcove">
+              <div
+                class="painter-slot painter-slot--studio"
+                data-painter-scene="studio"
+                aria-hidden="true"
+                title="Click to wave"
+              ></div>
+              <p class="studio-alcove__note">No account layers. Just the makers at the easel.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Footer: The Blank Canvas (Dark #111110 Band) -->
+    <section class="contact-band" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-intro" data-reveal>
+            <p class="eyebrow eyebrow--dark">04 / The blank canvas</p>
+            <h2 class="contact-title" id="contact-heading">
+              Want me to paint <em class="serif-accent">something</em> for you?
+            </h2>
+
+            <figure class="contact-easel-stage">
+              <div
+                class="painter-slot painter-slot--contact"
+                data-painter-scene="contact"
+                role="img"
+                aria-label="The 3D painter standing beside a primed blank canvas on an easel, ready for your commission."
+                title="Pick an enquiry topic to swap his hat"
+              >
+                <span class="painter-slot__fallback painter-slot__fallback--dark">Blank Canvas Commission</span>
+              </div>
+              <figcaption class="contact-easel-stage__caption">
+                Canvas stretched and primed. Pick a topic on the right to swap the hat.
+              </figcaption>
+            </figure>
+
+            <p class="contact-lead">
+              Have an upcoming client pitch, a Figma file ready for engineering, or a custom build in mind? No polished brief needed.
+            </p>
+
+            <div class="email-block">
+              <span class="email-block__label">Direct email</span>
+              <a class="email-block__address" href="mailto:octavane.work@gmail.com">octavane.work@gmail.com</a>
+              <div class="email-block__actions">
+                <button class="copy-btn" type="button" id="copy-email" data-email="octavane.work@gmail.com">
+                  Copy address
+                </button>
+                <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+
+          <form
+            class="enquiry-form"
+            id="enquiry-form"
+            novalidate
+            data-recipient="octavane.work@gmail.com"
+            data-endpoint=""
+            data-reveal
+          >
+            <fieldset class="field-group">
+              <legend class="field-legend">Enquiry type</legend>
+              <div class="radio-row">
+                <label class="radio-pill">
+                  <input class="visually-hidden" type="radio" name="topic" value="Studio partnership" data-persona="draftsman" checked>
+                  <span>Studio partnership</span>
+                </label>
+                <label class="radio-pill">
+                  <input class="visually-hidden" type="radio" name="topic" value="Custom website" data-persona="painter">
+                  <span>Custom website</span>
+                </label>
+                <label class="radio-pill">
+                  <input class="visually-hidden" type="radio" name="topic" value="Web application" data-persona="tinkerer">
+                  <span>Web application</span>
+                </label>
+                <label class="radio-pill">
+                  <input class="visually-hidden" type="radio" name="topic" value="AI & Automation" data-persona="alchemist">
+                  <span>AI &amp; Automation</span>
+                </label>
+                <label class="radio-pill">
+                  <input class="visually-hidden" type="radio" name="topic" value="Digital menu" data-persona="maitre">
+                  <span>Digital menu</span>
+                </label>
+                <label class="radio-pill">
+                  <input class="visually-hidden" type="radio" name="topic" value="General note" data-persona="pressman">
+                  <span>General note</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="contact-name">Your name <span aria-hidden="true">*</span></label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  minlength="2"
+                  maxlength="100"
+                  required
+                  aria-describedby="name-error"
+                >
+                <span class="field-error" id="name-error" data-error-for="name" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="contact-email">Email address <span aria-hidden="true">*</span></label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  maxlength="254"
+                  required
+                  aria-describedby="email-error"
+                >
+                <span class="field-error" id="email-error" data-error-for="email" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="contact-studio">Studio or company <span class="field-optional">(optional)</span></label>
+              <input
+                id="contact-studio"
+                name="studio"
+                type="text"
+                autocomplete="organization"
+                maxlength="120"
+              >
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="contact-message">Project notes <span aria-hidden="true">*</span></label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                minlength="10"
+                maxlength="4000"
+                placeholder="Share a quick outline of the project, role, or timeline."
+                required
+                aria-describedby="message-error"
+              ></textarea>
+              <span class="field-error" id="message-error" data-error-for="message" aria-live="polite"></span>
+            </div>
+
+            <div class="form-footer">
+              <button class="btn btn--light" type="submit" id="submit-enquiry">
+                <span>Open email draft</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <p class="form-hint">Opens your email client with the note pre-filled.</p>
+            </div>
+
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <footer class="site-footer">
+          <div class="site-footer__top">
+            <a class="brand brand--dark" href="#home" aria-label="Octavane home">
+              <svg class="brand__mark" viewBox="0 0 80 80" width="20" height="20" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M38 3H28Q25 3 22 6L5 23Q2 26 2 30V50Q2 54 5 57L22 74Q25 77 28 77H38V63L19 45Q15 40 19 35L38 17Z"/>
+                <path fill="#FF6B2B" d="M42 3H52Q55 3 58 6L75 23Q78 26 78 30V50Q78 54 75 57L58 74Q55 77 52 77H42V63L61 45Q65 40 61 35L42 17Z"/>
+              </svg>
+              <span class="brand__wordmark">octavane</span>
+            </a>
+
+            <nav class="footer-nav" aria-label="Footer">
+              <a href="#work">Gallery</a>
+              <a href="#services">Lineage</a>
+              <a href="#studio">Studio</a>
+              <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+            </nav>
+          </div>
+
+          <div class="site-footer__bottom">
+            <span>Naman Jain &amp; Soham Pandit · <a href="mailto:octavane.work@gmail.com">octavane.work@gmail.com</a></span>
+            <span>© <span id="footer-year">2027</span> Octavane</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Project Inspection Dialog -->
+  <dialog
+    class="project-dialog"
+    id="project-dialog"
+    closedby="any"
+    aria-labelledby="dialog-title"
+    aria-describedby="dialog-brief"
+  >
+    <div class="project-dialog__panel">
+      <div class="project-dialog__bar">
+        <span class="project-dialog__meta" id="dialog-meta"></span>
+        <button class="project-dialog__close" type="button" id="dialog-close" aria-label="Close project notes">
+          Close <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="project-dialog__body">
+        <div class="dialog-canvas-frame">
+          <div class="canvas-aperture">
+            <img id="dialog-image" src="" alt="" width="1707" height="960">
+          </div>
+        </div>
+
+        <div class="project-dialog__copy">
+          <h2 class="project-dialog__title" id="dialog-title"></h2>
+          <p class="project-dialog__brief" id="dialog-brief"></p>
+
+          <ul class="project-dialog__highlights" id="dialog-highlights"></ul>
+
+          <div class="project-dialog__footer">
+            <a
+              class="btn btn--primary"
+              id="dialog-visit"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit live website <span aria-hidden="true">↗</span>
+            </a>
+            <span class="project-dialog__domain" id="dialog-domain"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/main.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F7F6F2">
+  <title>Page not found · Octavane</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Manrope";
+      src: url("./assets/manrope-variable.ttf") format("truetype");
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-block-size: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      background-color: #F7F6F2;
+      color: #111110;
+      font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      max-inline-size: 32rem;
+      padding-block-start: 1.5rem;
+      border-block-start: 1px solid rgba(17, 17, 16, 0.85);
+    }
+    .code {
+      margin: 0 0 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #66635B;
+    }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 1.3rem + 3vw, 3.25rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    p {
+      margin: 0 0 1.5rem;
+      color: #55534C;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 46px;
+      padding: 0.5rem 1.2rem;
+      background-color: #111110;
+      color: #F7F6F2;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 2px;
+    }
+    a:hover {
+      background-color: #C84308;
+    }
+    a:focus-visible {
+      outline: 2px solid #C84308;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code">Error 404</p>
+    <h1>Page not found.</h1>
+    <p>That address does not exist on Octavane. Return to the main page to view selected work, partnering notes, and contact details.</p>
+    <a href="./">Back to Octavane</a>
+  </main>
+</body>
+</html>
