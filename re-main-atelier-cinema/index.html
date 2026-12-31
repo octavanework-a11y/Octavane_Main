@@ -4,17 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F7F6F2">
+  <meta name="theme-color" content="#F1EDE5">
   <title>Octavane · The Ink Gallery</title>
-  <meta name="description" content="Walk through Octavane's photographic monochrome art gallery. Meet the painter outside the iron gate, inspect six full-color website canvases inside the skylight hall, unroll four archive client builds, open six hinged lineage doors, and step into the nocturnal blank canvas studio.">
+  <meta name="description" content="Walk through Octavane's cohesive PBR 3D art gallery into our studio rooms. Step through bronze-and-glass entrance doors, inspect six full-color website canvases on dark-walnut easel stands, unroll four archive client builds from the smoked-oak drafting desk, swing open six paneled lineage doors, and enter the Master Room and Blank Canvas studio.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Octavane · The Ink Gallery">
   <meta property="og:description" content="Custom web engineering by Naman Jain and Soham Pandit, presented as a refined cinematic gallery walkthrough.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/bodoni-moda-italic.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/scenes/scene-gate.jpg" as="image" fetchpriority="high">
-  <link rel="preload" href="assets/characters/painter-welcome.png" as="image" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <script>
     document.documentElement.classList.add('js-ready');
@@ -23,24 +21,8 @@
 <body>
   <a class="skip-link" href="#hud-stage">Skip to gallery content</a>
 
-  <!-- Full-Bleed Architectural Photographic Stage (GPU-Composited 2.5D Dolly) -->
-  <div class="cinema-stage" id="cinema-stage" aria-hidden="true">
-    <figure class="scene-layer is-visible" data-scene="gate">
-      <img src="assets/scenes/scene-gate.jpg" alt="" decoding="async" fetchpriority="high">
-      <div class="scene-scrim scene-scrim--gate"></div>
-    </figure>
-    <figure class="scene-layer" data-scene="gallery">
-      <img src="assets/scenes/scene-hall.jpg" alt="" decoding="async">
-      <div class="scene-scrim scene-scrim--hall"></div>
-    </figure>
-    <figure class="scene-layer" data-scene="archive">
-      <img src="assets/scenes/scene-hall.jpg" alt="" decoding="async">
-      <div class="scene-scrim scene-scrim--archive"></div>
-    </figure>
-    <figure class="scene-layer" data-scene="doors">
-      <img src="assets/scenes/scene-doors.jpg" alt="" decoding="async">
-      <div class="scene-scrim scene-scrim--doors"></div>
-    </figure>
+  <!-- Approved Photographic Finale Spreads (Acts 4 Master Room & 5 Blank Canvas) -->
+  <div class="photo-finale" id="photo-finale" aria-hidden="true">
     <figure class="scene-layer" data-scene="master">
       <img src="assets/scenes/scene-master.jpg" alt="" decoding="async">
       <div class="scene-scrim scene-scrim--master"></div>
@@ -51,6 +33,9 @@
     </figure>
     <div class="cinema-grain"></div>
   </div>
+
+  <!-- Unified Cohesive PBR 3D Museum World (Acts 0-3, fades out smoothly for Acts 4-5) -->
+  <canvas class="cinema-canvas" id="cinema-canvas" aria-hidden="true"></canvas>
 
   <!-- Minimal Scroll Progress Hairline -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -81,7 +66,7 @@
     </div>
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile gallery rooms" hidden>
-      <a href="#act-gate" data-go-act="gate"><span>Gate</span><span class="mobile-nav__idx">00</span></a>
+      <a href="#act-gate" data-go-act="gate"><span>Entrance</span><span class="mobile-nav__idx">00</span></a>
       <a href="#act-gallery" data-go-act="gallery"><span>Gallery</span><span class="mobile-nav__idx">01</span></a>
       <a href="#act-archive" data-go-act="archive"><span>Archive</span><span class="mobile-nav__idx">02</span></a>
       <a href="#act-doors" data-go-act="doors"><span>Doors</span><span class="mobile-nav__idx">03</span></a>
@@ -93,27 +78,20 @@
   <!-- Fixed Editorial HUD Stage -->
   <main class="hud-stage" id="hud-stage" tabindex="-1">
 
-    <!-- ACT 0: Exterior Gallery Gate + Porcelain Waving Painter -->
+    <!-- ACT 0: Exterior European Gallery Entrance (Bronze & Glass Arched Doors + 3D Painter) -->
     <section class="act-hud act-hud--gate is-active" data-act="gate" aria-label="Gallery entrance">
       <div class="gate-grid">
-        <figure class="welcome-figure" id="welcome-figure">
-          <img
-            src="assets/characters/painter-welcome.png"
-            alt="Collectible matte-porcelain painter figurine waving with a burnt-orange-tipped brush and artist palette"
-            width="568"
-            height="958"
-            fetchpriority="high"
-          >
-          <span class="welcome-figure__shadow" aria-hidden="true"></span>
-        </figure>
+        <div class="gate-window" aria-hidden="true">
+          <p class="stage-cue">Click painter to wave</p>
+        </div>
 
         <div class="gate-copy">
-          <p class="eyebrow">00 / The gallery entrance</p>
+          <p class="eyebrow">00 / The art gallery entrance</p>
           <h1 class="gate-title">
             &ldquo;Welcome. What would you <em class="serif-accent">like?</em>&rdquo;
           </h1>
           <p class="gate-lead">
-            Octavane is a two-person web engineering studio co-founded by Naman Jain and Soham Pandit. Scroll forward to step through the iron gate, or move straight to a room.
+            Octavane is a two-person web engineering studio co-founded by Naman Jain and Soham Pandit. Scroll forward to swing open the glass doors and walk the gallery hall.
           </p>
           <div class="gate-actions">
             <button class="btn btn--ink" type="button" data-go-act="gallery">
@@ -127,18 +105,20 @@
             </button>
           </div>
           <p class="gate-footnote" aria-hidden="true">
-            Scroll down to step inside <span class="gate-footnote__arrow">↓</span>
+            Scroll down to enter through the glass doors <span class="gate-footnote__arrow">↓</span>
           </p>
         </div>
       </div>
     </section>
 
-    <!-- ACT 1: Exhibition Hall (3D CSS Perspective Full-Color Canvases) -->
+    <!-- ACT 1: Exhibition Hall (6 Physical Grounded Dark-Walnut Easel Stands) -->
     <section class="act-hud act-hud--gallery" data-act="gallery" aria-label="Exhibition hall">
       <div class="gallery-stage">
-        <div class="frames-viewport" id="frames-viewport" role="region" aria-roledescription="carousel" aria-label="Six full-color website canvases">
-          <!-- Plates injected cleanly by js/main.mjs from data/projects.mjs -->
+        <div class="gallery-top-caption">
+          <p class="eyebrow eyebrow--compact">01 / Exhibition hall</p>
         </div>
+
+        <div class="no-webgl-gallery" id="no-webgl-gallery" aria-label="Six website canvases fallback"></div>
 
         <div class="curator-strip">
           <div class="curator-strip__meta">
@@ -171,54 +151,58 @@
       </div>
     </section>
 
-    <!-- ACT 2: The Archive Desk (4 Tactile Rolled Canvas Scrolls) -->
+    <!-- ACT 2: The Archive Room (Grounded 3D Smoked-Walnut Table + 4 Rolled Scrolls) -->
     <section class="act-hud act-hud--archive" data-act="archive" aria-label="The archive desk">
       <div class="archive-stage">
-        <header class="act-header act-header--center">
+        <header class="act-header act-header--center act-header--archive">
           <p class="eyebrow">02 / The archive desk</p>
-          <h2 class="act-title">Four rolled client <em class="serif-accent">builds.</em></h2>
-          <p class="act-subtitle">
-            Additional production websites built for local operators. Select any linen-tied canvas roll to inspect its notes and live URL.
-          </p>
+          <h2 class="act-title act-title--sm">Four rolled client <em class="serif-accent">builds.</em></h2>
         </header>
 
-        <div class="archive-desk" role="group" aria-label="Rolled archive canvases">
-          <div class="archive-rolls" id="archive-rolls">
-            <!-- Populated cleanly from data/projects.mjs -->
+        <div class="archive-bar" id="archive-bar">
+          <div class="archive-preview">
+            <div class="archive-preview__thumb">
+              <img id="archive-preview-img" src="assets/linkway.png" alt="" width="1707" height="960">
+            </div>
+            <div class="archive-preview__meta">
+              <p class="eyebrow eyebrow--compact" id="archive-preview-index">07 · Client website</p>
+              <p class="archive-preview__title" id="archive-preview-name">Linkway Broadband</p>
+              <p class="archive-preview__domain" id="archive-preview-domain">linkway.co.in</p>
+            </div>
+            <button class="btn btn--ink btn--sm" type="button" id="archive-open-btn" aria-haspopup="dialog" aria-controls="project-dialog">
+              Inspect roll
+            </button>
           </div>
-          <div class="desk-surface" aria-hidden="true">
-            <div class="desk-surface__top"></div>
-            <div class="desk-surface__edge"></div>
-            <div class="desk-surface__shadow"></div>
-          </div>
+
+          <div class="archive-pills" id="archive-pills" role="group" aria-label="Rolled archive canvases"></div>
         </div>
       </div>
     </section>
 
-    <!-- ACT 3: Atelier Accommodation (6 Hinged Architectural Studio Doors) -->
+    <!-- ACT 3: The Atelier Corridor (3-Left + 3-Right Tall Ivory Paneled 3D Doors) -->
     <section class="act-hud act-hud--doors" data-act="doors" aria-label="Six lineage studio doors">
       <div class="doors-stage">
-        <header class="act-header act-header--center act-header--tight">
+        <header class="act-header act-header--center act-header--doors">
           <p class="eyebrow">03 / The atelier corridor</p>
           <h2 class="act-title act-title--sm">Six rooms. One craft <em class="serif-accent">lineage.</em></h2>
         </header>
 
-        <div class="door-row" id="door-row" role="tablist" aria-label="Six Octavane service doors">
-          <!-- Populated cleanly with 3D hinged doors & bespoke fine-line SVGs by js/main.mjs -->
-        </div>
+        <div class="doors-bottom-stack">
+          <div class="door-pills" id="door-pills" role="tablist" aria-label="Six Octavane service doors"></div>
 
-        <article class="door-detail" id="door-detail" role="tabpanel" aria-live="polite">
-          <div class="door-detail__head">
-            <p class="eyebrow eyebrow--compact" id="door-badge">01 · The Painter · French Beret</p>
-            <h3 class="door-detail__title" id="door-service">Custom Brand &amp; Editorial Websites</h3>
-          </div>
-          <p class="door-detail__desc" id="door-summary"></p>
-          <ul class="door-detail__list" id="door-bullets"></ul>
-        </article>
+          <article class="door-detail" id="door-detail" role="tabpanel" aria-live="polite">
+            <div class="door-detail__head">
+              <p class="eyebrow eyebrow--compact" id="door-badge">01 · The Painter · French Beret</p>
+              <h3 class="door-detail__title" id="door-service">Custom Brand &amp; Editorial Websites</h3>
+            </div>
+            <p class="door-detail__desc" id="door-summary"></p>
+            <ul class="door-detail__list" id="door-bullets"></ul>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- ACT 4: The Master Room (Airy Editorial Copy beside Twin-Lamp Studio Photo) -->
+    <!-- ACT 4: The Master Room (Approved Photographic Spread from Re-Main Atelier Cinema) -->
     <section class="act-hud act-hud--master" data-act="master" aria-label="The master room">
       <div class="master-copy">
         <p class="eyebrow">04 / The master room</p>
@@ -256,7 +240,7 @@
       </div>
     </section>
 
-    <!-- ACT 5: The Blank Canvas (Nocturnal Studio Commission Room) -->
+    <!-- ACT 5: The Blank Canvas (Approved Nocturnal Spread from Re-Main Atelier Cinema) -->
     <section class="act-hud act-hud--contact" data-act="contact" aria-label="Commission a build">
       <div class="contact-layout">
         <div class="contact-panel">
@@ -337,7 +321,7 @@
     <button class="chapter-dot" type="button" data-go-act="gate" aria-current="step">
       <span class="chapter-dot__pip" aria-hidden="true"></span>
       <span class="chapter-dot__num">00</span>
-      <span class="chapter-dot__lbl">Gate</span>
+      <span class="chapter-dot__lbl">Entrance</span>
     </button>
     <button class="chapter-dot" type="button" data-go-act="gallery">
       <span class="chapter-dot__pip" aria-hidden="true"></span>
@@ -366,13 +350,13 @@
     </button>
   </nav>
 
-  <!-- Native Scroll Track driving the smooth 2.5D Photographic Dolly -->
+  <!-- Native Scroll Track driving the smooth PBR 3D Gallery & Finale Cross-Dissolve -->
   <div class="scroll-track" id="scroll-track" aria-hidden="true">
     <div id="act-gate" class="scroll-anchor" style="top: 0%;"></div>
-    <div id="act-gallery" class="scroll-anchor" style="top: 24%;"></div>
-    <div id="act-archive" class="scroll-anchor" style="top: 50%;"></div>
-    <div id="act-doors" class="scroll-anchor" style="top: 67%;"></div>
-    <div id="act-master" class="scroll-anchor" style="top: 82%;"></div>
+    <div id="act-gallery" class="scroll-anchor" style="top: 21%;"></div>
+    <div id="act-archive" class="scroll-anchor" style="top: 52%;"></div>
+    <div id="act-doors" class="scroll-anchor" style="top: 67.5%;"></div>
+    <div id="act-master" class="scroll-anchor" style="top: 82.5%;"></div>
     <div id="act-contact" class="scroll-anchor" style="top: 96%;"></div>
   </div>
 

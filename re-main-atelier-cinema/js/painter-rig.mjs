@@ -1,35 +1,37 @@
 import * as THREE from '../vendor/three.module.min.js';
 
 /**
- * Creates a crisp 3-step toon gradient DataTexture so MeshToonMaterial
- * renders with boutique monochrome vinyl-toy / storybook ink cel shading.
+ * Creates a soft radial-gradient floor contact shadow CanvasTexture
+ * so the porcelain figurine and wooden easel sit physically on the
+ * photographed limestone floor with natural gallery ambient occlusion.
  */
-function createToonGradientMap() {
-  const colors = new Uint8Array([
-    108, 108, 108, 255,
-    182, 182, 182, 255,
-    255, 255, 255, 255
-  ]);
-  const tex = new THREE.DataTexture(colors, 3, 1, THREE.RGBAFormat);
-  tex.minFilter = THREE.NearestFilter;
-  tex.magFilter = THREE.NearestFilter;
-  tex.generateMipmaps = false;
+function createContactShadowTexture() {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const grad = ctx.createRadialGradient(size / 2, size / 2, size * 0.04, size / 2, size / 2, size * 0.48);
+    grad.addColorStop(0.0, 'rgba(17, 16, 14, 0.56)');
+    grad.addColorStop(0.32, 'rgba(17, 16, 14, 0.30)');
+    grad.addColorStop(0.68, 'rgba(17, 16, 14, 0.08)');
+    grad.addColorStop(1.0, 'rgba(17, 16, 14, 0.0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
   tex.needsUpdate = true;
   return tex;
 }
 
 /**
- * Adds a clean inverted-hull ink outline around a mesh.
- * Tracks outline material inside `outlineMats` so we can tint outlines
- * slightly lighter on the dark #111110 Blank Canvas contact band.
+ * No-op retained so existing structural calls stay minimal while removing
+ * harsh inverted-hull cartoon black outlines for a sculpted museum-porcelain look.
  */
-function makeOutlineAdder(outlineMat) {
-  return function addOutline(mesh, scale = 1.045) {
-    const outline = new THREE.Mesh(mesh.geometry, outlineMat);
-    outline.scale.setScalar(scale);
-    outline.renderOrder = -1;
-    mesh.add(outline);
-    return outline;
+function makeOutlineAdder() {
+  return function addOutline() {
+    return null;
   };
 }
 
@@ -71,48 +73,45 @@ function buildGearGeometry(teeth = 8, innerR = 0.045, outerR = 0.11, toothR = 0.
 }
 
 /**
- * Builds the articulated cartoony monochrome painter figurine and 3D easel.
+ * Builds the articulated matte-porcelain painter figurine and satin-walnut 3D easel.
  * Units are roughly meters (character stands ~2.1 units tall from y=0 to top of head).
  */
 export function createPainterRig() {
-  const gradientMap = createToonGradientMap();
+  const shadowTex = createContactShadowTexture();
 
   const mats = {
-    clayLight: new THREE.MeshToonMaterial({ color: 0xF5F3EE, gradientMap }),
-    skin: new THREE.MeshToonMaterial({ color: 0xF1ECE3, gradientMap }),
-    stone: new THREE.MeshToonMaterial({ color: 0xD8D4CA, gradientMap }),
-    graphite: new THREE.MeshToonMaterial({ color: 0x5A5852, gradientMap }),
-    wood: new THREE.MeshToonMaterial({ color: 0x4A4742, gradientMap }),
-    charcoal: new THREE.MeshToonMaterial({ color: 0x262624, gradientMap }),
-    ink: new THREE.MeshToonMaterial({ color: 0x181817, gradientMap }),
-    eyeGloss: new THREE.MeshBasicMaterial({ color: 0x141413 }),
+    clayLight: new THREE.MeshStandardMaterial({ color: 0xF7F4EE, roughness: 0.72, metalness: 0.02 }),
+    skin: new THREE.MeshStandardMaterial({ color: 0xF2E9DE, roughness: 0.70, metalness: 0.02 }),
+    stone: new THREE.MeshStandardMaterial({ color: 0xD7D2C7, roughness: 0.68, metalness: 0.08 }),
+    graphite: new THREE.MeshStandardMaterial({ color: 0x52504A, roughness: 0.48, metalness: 0.18 }),
+    wood: new THREE.MeshStandardMaterial({ color: 0x4E3727, roughness: 0.50, metalness: 0.05 }),
+    charcoal: new THREE.MeshStandardMaterial({ color: 0x282725, roughness: 0.55, metalness: 0.06 }),
+    ink: new THREE.MeshStandardMaterial({ color: 0x171716, roughness: 0.42, metalness: 0.12 }),
+    eyeGloss: new THREE.MeshStandardMaterial({ color: 0x10100F, roughness: 0.12, metalness: 0.12 }),
     catchlight: new THREE.MeshBasicMaterial({ color: 0xFFFFFF }),
-    accent: new THREE.MeshToonMaterial({ color: 0xE85616, gradientMap, emissive: 0x4A1400, emissiveIntensity: 0.35 }),
-    canvasFace: new THREE.MeshToonMaterial({ color: 0xFFFFFF, gradientMap, emissive: 0xFFFFFF, emissiveIntensity: 0.06 }),
-    outline: new THREE.MeshBasicMaterial({ color: 0x141413, side: THREE.BackSide }),
-    easelOutline: new THREE.MeshBasicMaterial({ color: 0x141413, side: THREE.BackSide }),
+    accent: new THREE.MeshStandardMaterial({ color: 0xD85218, roughness: 0.34, metalness: 0.08, emissive: 0x3D1200, emissiveIntensity: 0.18 }),
+    canvasFace: new THREE.MeshStandardMaterial({ color: 0xFAF8F3, roughness: 0.88, metalness: 0.0, emissive: 0xFFFDF8, emissiveIntensity: 0.03 }),
     shadow: new THREE.MeshBasicMaterial({
-      color: 0x111110,
+      map: shadowTex,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.62,
       depthWrite: false
     })
   };
 
-  const addOutline = makeOutlineAdder(mats.outline);
-  const addEaselOutline = makeOutlineAdder(mats.easelOutline);
+  const addOutline = makeOutlineAdder();
+  const addEaselOutline = makeOutlineAdder();
 
   /* Root assembly holds character + optional studio easel */
   const root = new THREE.Group();
   const stageGroup = new THREE.Group();
   root.add(stageGroup);
 
-  /* Soft contact shadow beneath painter */
-  const shadowGeo = new THREE.CircleGeometry(0.56, 32);
+  /* Soft radial contact shadow beneath painter */
+  const shadowGeo = new THREE.PlaneGeometry(1.48, 1.18);
   shadowGeo.rotateX(-Math.PI / 2);
   const shadowDisc = new THREE.Mesh(shadowGeo, mats.shadow);
-  shadowDisc.position.set(0, 0.01, 0);
-  shadowDisc.scale.set(1.05, 1, 0.85);
+  shadowDisc.position.set(0, 0.008, 0.02);
   stageGroup.add(shadowDisc);
 
   /* Character body root (for hopping, spinning, and walking bob) */
@@ -719,6 +718,15 @@ export function createPainterRig() {
     }
   }
 
+  const applyShadows = (obj) => {
+    obj.traverse((child) => {
+      if (child.isMesh && child !== shadowDisc && child !== easelShadow) {
+        child.castShadow = true;
+        child.receiveShadow = true;
+      }
+    });
+  };
+
   buildHatAndProps('painter');
 
   /* -----------------------------------------------------------
@@ -730,8 +738,8 @@ export function createPainterRig() {
   stageGroup.add(easelGroup);
 
   const easelShadow = new THREE.Mesh(shadowGeo, mats.shadow);
-  easelShadow.position.set(0, 0.01, 0);
-  easelShadow.scale.set(1.1, 1, 0.78);
+  easelShadow.position.set(0, 0.008, -0.06);
+  easelShadow.scale.set(1.18, 1, 0.92);
   easelGroup.add(easelShadow);
 
   /* Two angled front legs + rear support leg */
@@ -789,6 +797,9 @@ export function createPainterRig() {
   addEaselOutline(topClamp, 1.07);
   easelGroup.add(topClamp);
 
+  /* Enable real shadow casting/receiving on all solid character & easel meshes */
+  applyShadows(root);
+
   /* -----------------------------------------------------------
    *  ANIMATION STATE & PUBLIC API
    * ----------------------------------------------------------- */
@@ -806,17 +817,15 @@ export function createPainterRig() {
 
   const setDarkMode = (amount) => {
     darkMix = Math.max(0, Math.min(1, amount));
-    const outHex = new THREE.Color(0x141413).lerp(new THREE.Color(0x76736B), darkMix * 0.55);
-    mats.outline.color.copy(outHex);
-    mats.easelOutline.color.copy(new THREE.Color(0x141413).lerp(new THREE.Color(0xEAE7E0), darkMix * 0.45));
-    mats.shadow.opacity = 0.14 * (1 - darkMix * 0.65);
-    mats.canvasFace.emissiveIntensity = 0.06 + darkMix * 0.24;
+    mats.shadow.opacity = 0.62 * (1 - darkMix * 0.72);
+    mats.canvasFace.emissiveIntensity = 0.03 + darkMix * 0.18;
   };
 
   const setPersona = (id, withBounce = true) => {
     if (!id || id === currentPersona) return;
     currentPersona = id;
     buildHatAndProps(id);
+    applyShadows(root);
     if (withBounce) {
       hopTimer = 0.52;
     }
@@ -855,6 +864,7 @@ export function createPainterRig() {
     /* Shift painter slightly left when standing next to easel so the pair centers cleanly */
     const pairShift = -0.48 * easelMix;
     charRoot.position.x += (pairShift - charRoot.position.x) * (reducedMotion ? 1 : Math.min(1, safeDt * 8));
+    shadowDisc.position.x = charRoot.position.x;
 
     /* Hop / spin-swap squash & stretch spring */
     let hopY = 0;

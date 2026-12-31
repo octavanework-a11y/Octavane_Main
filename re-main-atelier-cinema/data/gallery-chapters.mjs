@@ -1,6 +1,7 @@
 /**
  * Chapter definitions, camera progression bands, 6 lineage doors,
- * and concise curator dialogue for Octavane's V3 Cinematic 3D Gallery.
+ * and concise curator dialogue for Octavane's Cohesive PBR 3D Gallery
+ * transitioning seamlessly into the approved Master Room & Blank Canvas photos.
  * Zero em-dashes anywhere in copy.
  */
 
@@ -9,7 +10,7 @@ export const GALLERY_ACTS = [
     id: 'gate',
     index: 0,
     num: '00',
-    label: 'Gate',
+    label: 'Entrance',
     start: 0.0,
     end: 0.14,
     anchor: 0.0,
@@ -21,19 +22,19 @@ export const GALLERY_ACTS = [
     num: '01',
     label: 'Gallery',
     start: 0.14,
-    end: 0.44,
-    anchor: 0.27,
-    painterLine: 'Six canvases in full color. Click any frame to inspect it up close.'
+    end: 0.45,
+    anchor: 0.205,
+    painterLine: 'Six canvases in full color on walnut easel stands. Click any frame to inspect.'
   },
   {
     id: 'archive',
     index: 2,
     num: '02',
     label: 'Archive',
-    start: 0.44,
-    end: 0.58,
-    anchor: 0.51,
-    painterLine: 'Four client builds rolled neatly on the desk. Tap any scroll to unroll.'
+    start: 0.45,
+    end: 0.59,
+    anchor: 0.52,
+    painterLine: 'Four client builds rolled neatly on the oak table. Tap any scroll to unroll.'
   },
   {
     id: 'doors',
@@ -42,16 +43,16 @@ export const GALLERY_ACTS = [
     label: 'Doors',
     start: 0.58,
     end: 0.77,
-    anchor: 0.68,
+    anchor: 0.605,
     painterLine: 'Same family, six rooms. Open any door to see who wears which hat.'
   },
   {
     id: 'master',
     index: 4,
     num: '04',
-    label: 'Master Room',
+    label: 'Master',
     start: 0.77,
-    end: 0.88,
+    end: 0.885,
     anchor: 0.825,
     painterLine: 'Two engineers at the drafting table. Zero account layers.'
   },
@@ -59,8 +60,8 @@ export const GALLERY_ACTS = [
     id: 'contact',
     index: 5,
     num: '05',
-    label: 'Blank Canvas',
-    start: 0.88,
+    label: 'Canvas',
+    start: 0.885,
     end: 1.0,
     anchor: 0.96,
     painterLine: 'Canvas stretched and primed. Want me to paint something for you?'
