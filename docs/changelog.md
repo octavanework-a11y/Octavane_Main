@@ -1,5 +1,9 @@
 # Changelog
 
+## `Ideations-by-Naman` — 2026-12-31 (`Re-Main-Atelier-Cinema`)
+- Added `Re-Main-Atelier-Cinema/` (lean Photographic Ink Gallery runtime: 5 monochrome architectural photographs, RGBA porcelain waving painter cutout, 2.5D scroll dolly, 3D CSS perspective canvases, linen-tied archive rolls, six hinged lineage doors, and nocturnal Blank Canvas room; raw/archived Three.js/Sculta files excluded).
+- Published `re-main-atelier-cinema/` to `gh-pages` and updated the Preview Hub `index.html` to link all five live previews.
+
 ## `Ideations-by-Naman` — 2026-12-31 (`Re-Main-2`, `Re-Main-Atelier-3D`)
 - Added `Re-Main-2/` (Vite + GSAP + Lenis editorial showcase source, excluding `node_modules/` and `dist/`) and `Re-Main-Atelier-3D/` (zero-build Three.js 3D Painter Atelier) as separate folders on `Ideations-by-Naman`.
 - Published both concepts (`re-main-2/` built bundle and `re-main-atelier-3d/`) to `gh-pages` and updated the Preview Hub `index.html` to link all four live previews (`V0 Live`, `v0.1`, `Re-Main 2.0`, `Re-Main Atelier 3D`).

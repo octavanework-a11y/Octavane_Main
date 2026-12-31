@@ -6,8 +6,8 @@ Independent digital studio website for **Octavane** — zero-build static site (
 
 - **`main` (`V0 Live`)**: Strictly frozen baseline extracted from `misc/octavane_currentworking_12-11-2026.zip`.
 - **`Ideations-by-Naman`**: Active development branch for iterative batches (`v0.1` → `v0.2` → `v0.3`).
-- **Current Batch**: `v0.1` — Editorial Light Mode (default) + clean Light/Dark theme toggle; plus `Re-Main-2/` and `Re-Main-Atelier-3D/` concepts.
-- **Preview Hub**: 4-preview GitHub Pages launcher on `gh-pages` (`v0-live/`, `v0.1/`, `re-main-2/`, `re-main-atelier-3d/`).
+- **Current Batch**: `v0.1` — Editorial Light Mode (default) + clean Light/Dark theme toggle; plus `Re-Main-2/`, `Re-Main-Atelier-3D/`, and `Re-Main-Atelier-Cinema/` concepts.
+- **Preview Hub**: 5-preview GitHub Pages launcher on `gh-pages` (`v0-live/`, `v0.1/`, `re-main-2/`, `re-main-atelier-3d/`, `re-main-atelier-cinema/`).
 - **Repository**: `https://github.com/octavanework-a11y/Octavane_Main`
 
 ## Stack
@@ -36,6 +36,7 @@ Main/
 ├── assets/                     # Fonts, brand logo, project & tunnel preview images
 ├── Re-Main-2/                  # Re-Main 2.0 Vite + GSAP + Lenis editorial showcase (dist/ gitignored)
 ├── Re-Main-Atelier-3D/         # Zero-build Three.js 3D Painter Atelier concept
+├── Re-Main-Atelier-Cinema/     # Photographic Ink Gallery (2.5D scroll dolly + porcelain painter)
 ├── docs/                       # Live project documentation hub
 └── misc/                       # Preserved original source archives (gitignored)
 ```

@@ -30,3 +30,4 @@ Open `http://127.0.0.1:8765/`.
      - v0.1: `https://octavanework-a11y.github.io/Octavane_Main/v0.1/`
      - Re-Main 2.0: `https://octavanework-a11y.github.io/Octavane_Main/re-main-2/`
      - Re-Main Atelier 3D: `https://octavanework-a11y.github.io/Octavane_Main/re-main-atelier-3d/`
+     - Re-Main Atelier Cinema: `https://octavanework-a11y.github.io/Octavane_Main/re-main-atelier-cinema/`
